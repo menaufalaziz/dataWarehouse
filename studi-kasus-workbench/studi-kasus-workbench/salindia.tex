@@ -1,0 +1,536 @@
+\documentclass[11pt]{article}
+
+% =============================================================================
+% PENGATURAN HALAMAN WIDESCREEN 16:9 (PROYEKTOR LANDSCAPE)
+% =============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[papersize={297mm,167.06mm},margin=12mm,top=14mm,bottom=12mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{amsmath}
+
+% =============================================================================
+% PALET WARNA PRESENTASI
+% =============================================================================
+\usepackage{xcolor}
+\definecolor{primaryDark}{HTML}{0F172A}   % Slate 900
+\definecolor{accentNavy}{HTML}{1E3A8A}    % Blue 900 (Header & Hero)
+\definecolor{brandTeal}{HTML}{0D9488}     % Teal 600 (Aksen Kimball)
+\definecolor{lightBg}{HTML}{F8FAFC}       % Slate 50 (Latar kartu)
+\definecolor{cardBorder}{HTML}{E2E8F0}    % Slate 200 (Garis kartu)
+\definecolor{cardBorderTeal}{HTML}{99F6E4}% Teal 200
+\definecolor{tealBg}{HTML}{F0FDFA}        % Teal 50
+\definecolor{blueBg}{HTML}{EFF6FF}        % Blue 50
+\definecolor{blueBorder}{HTML}{BFDBFE}    % Blue 200
+\definecolor{codeBg}{HTML}{F1F5F9}        % Slate 100
+\definecolor{successGreen}{HTML}{047857}  % Green 700
+\definecolor{goldAccent}{HTML}{D97706}   % Amber 600
+
+% =============================================================================
+% TABEL & TIPOGRAFI
+% =============================================================================
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+
+% Makro Kartu Presentasi
+\newcommand{\slidecard}[3][lightBg]{%
+  \setlength{\fboxsep}{3.5mm}\setlength{\fboxrule}{0.8pt}%
+  \fcolorbox{cardBorder}{#1}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      {\bfseries\sffamily\color{accentNavy}\normalsize #2}\\[1.5mm]%
+      \small\sffamily\color{primaryDark} #3%
+    \end{minipage}%
+  }%
+}
+
+\newcommand{\statbox}[3]{%
+  \setlength{\fboxsep}{3mm}\setlength{\fboxrule}{0.8pt}%
+  \fcolorbox{cardBorder}{lightBg}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      \centering%
+      {\fontsize{18}{22}\selectfont\bfseries\sffamily\color{brandTeal} #1}\\[1mm]%
+      {\bfseries\sffamily\footnotesize\color{accentNavy} #2}\\[0.5mm]%
+      {\scriptsize\color{gray} #3}%
+    \end{minipage}%
+  }%
+}
+
+\newcommand{\diagbox}[2]{%
+  \setlength{\fboxsep}{2.5mm}\setlength{\fboxrule}{1pt}%
+  \fcolorbox{cardBorderTeal}{tealBg}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      \centering%
+      {\fontsize{16}{20}\selectfont\bfseries\sffamily\color{successGreen} #1}\\[0.5mm]%
+      {\bfseries\sffamily\scriptsize\color{primaryDark} #2}%
+    \end{minipage}%
+  }%
+}
+
+% =============================================================================
+% PENYOROTAN KODE SQL
+% =============================================================================
+\usepackage{listings}
+\lstset{
+  language=SQL,
+  basicstyle=\ttfamily\scriptsize\color{primaryDark},
+  backgroundcolor=\color{codeBg},
+  keywordstyle=\bfseries\color{accentNavy},
+  commentstyle=\itshape\color{gray},
+  stringstyle=\color{brandTeal},
+  numbers=none,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  rulecolor=\color{cardBorder},
+  xleftmargin=1.5mm,
+  xrightmargin=1.5mm,
+  showstringspaces=false
+}
+
+% =============================================================================
+% HEADER & FOOTER SALINDIA
+% =============================================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\bfseries\color{accentNavy} DATA SCIENCE WORKBENCH \textbar\ GUDANG DATA KELOMPOK K5}
+\fancyhead[R]{\scriptsize\sffamily\color{gray} Topik: Pemeriksaan Checkpoint (\texttt{sumber.checkpoint\_runs})}
+\fancyfoot[L]{\scriptsize\sffamily\color{gray} Institut Teknologi Sumatera (ITERA) \textbar\ Kasus Data: \textbf{2026-10-08.2}}
+\fancyfoot[C]{\scriptsize\sffamily\bfseries\color{accentNavy}\thespeaker}
+\fancyfoot[R]{\scriptsize\sffamily\bfseries\color{primaryDark} Salindia \thepage\ dari 8}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\thespeaker}{}
+\newcommand{\setspeaker}[1]{\renewcommand{\thespeaker}{Pembicara: #1}}
+
+% =============================================================================
+% DOKUMEN UTAMA
+% =============================================================================
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% SLIDE 1: JUDUL & HERO BANNER
+% -----------------------------------------------------------------------------
+\setspeaker{Nayla Salsabila Fathianisa (Pembuka)}
+\vspace*{-4mm}
+\noindent
+\setlength{\fboxsep}{7mm}\setlength{\fboxrule}{0pt}%
+\colorbox{accentNavy}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+    \centering
+    {\footnotesize\sffamily\bfseries\color{brandTeal!90} PORTOFOLIO STUDI KASUS DATA SCIENCE WORKBENCH}\\[2mm]
+    {\fontsize{24}{28}\selectfont\bfseries\sffamily\color{white} GUDANG DATA UNTUK WORKBENCH}\\[3mm]
+    {\large\sffamily\color{white!90} Perancangan Skema Bintang, SCD Type 2, dan Optimisasi Kueri Pemeriksaan Checkpoint}\\[1.5mm]
+    {\small\sffamily\color{white!75} Versi Kasus: \textbf{2026-10-08.2} \textbar\ Praktikum Pergudangan Data \textbar\ Kelompok \textbf{K5}}
+  \end{minipage}%
+}
+
+\vspace{6mm}
+
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \slidecard[blueBg]{Pembicara 1: Arsitektur \& Grain}{%
+    \textbf{\large Nayla Salsabila F.}\\[1mm]
+    \footnotesize NIM: Kelompok K5\\[1.5mm]
+    \textbf{Fokus Presentasi:}\\
+    $\bullet$ Latar Belakang \& 4 Angka Awal\\
+    $\bullet$ Profiling Data Sumber\\
+    $\bullet$ 4 Langkah Kimball \& Skema Bintang
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \slidecard[tealBg]{Pembicara 2: Histori \& Multi-Fakta}{%
+    \textbf{\large Raihan Azwar Faqih W.}\\[1mm]
+    \footnotesize NIM: Kelompok K5\\[1.5mm]
+    \textbf{Fokus Presentasi:}\\
+    $\bullet$ Histori \& SCD Type 2 (Pindah Grup)\\
+    $\bullet$ 4 Diagnostik Versi (0, 0, 0, 0)\\
+    $\bullet$ Aturan Kimball \& Kueri Drill-Across
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \slidecard[lightBg]{Pembicara 3: Fisikal \& Optimisasi}{%
+    \textbf{\large Naufal Aziz Ferdian}\\[1mm]
+    \footnotesize NIM: Kelompok K5\\[1.5mm]
+    \textbf{Fokus Presentasi:}\\
+    $\bullet$ Desain Fisikal (Hemat 21\% Memori)\\
+    $\bullet$ Named CHECK Constraints\\
+    $\bullet$ Benchmark Buffer \& Tabel Agregat
+  }
+\end{minipage}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+% SLIDE 2: LATAR BELAKANG & SUMBER DATA (NAYLA)
+% -----------------------------------------------------------------------------
+\setspeaker{Nayla Salsabila Fathianisa}
+\noindent{\Large\bfseries\sffamily\color{accentNavy} 1. Latar Belakang Operasional \& Analisis Kebutuhan}
+\hfill{\small\sffamily\color{brandTeal}\textbf{Tahap 1: Inventarisasi \& Profiling Sumber}}
+\vspace{1mm}\hrule height 1pt\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.42\textwidth}
+  \textbf{\sffamily\color{accentNavy} Skala Operasional Sistem (4 Angka Awal):}\\[2mm]
+  \begin{minipage}[t]{0.48\textwidth}
+    \statbox{270}{Mahasiswa}{Terdaftar di sistem}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \statbox{5}{Kelas Aktif}{Mata kuliah praktikum}
+  \end{minipage}
+
+  \vspace{3mm}
+
+  \begin{minipage}[t]{0.48\textwidth}
+    \statbox{58}{Tugas Praktikum}{Terdistribusi di 5 kelas}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \statbox{1.457}{Kiriman Tugas}{Percobaan mahasiswa}
+  \end{minipage}
+
+  \vspace{3mm}
+  \slidecard[blueBg]{Temuan Profiling Data Sumber:}{%
+    $\bullet$ \textbf{Tabel Sumber:} \texttt{sumber.checkpoint\_runs} memiliki \textbf{0 baris} data awal (mahasiswa langsung kirim tugas tanpa tes checkpoint mandiri).\\
+    $\bullet$ \textbf{Kolom Waktu Teks:} \texttt{created\_at} bertipe string ISO 8601 $\rightarrow$ dikonversi ke \texttt{TIMESTAMPTZ} (WIB).\\
+    $\bullet$ \textbf{Satuan Durasi:} \texttt{duration\_ms} dikonversi ke \texttt{durasi\_detik} desimal.
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}
+  \textbf{\sffamily\color{accentNavy} Matriks Kebutuhan Tiga Pemangku Kepentingan:}\\[2mm]
+  \slidecard{Dosen Pengampu Praktikum}{%
+    \textbf{Ingin Tahu:} Modul praktikum mana yang paling banyak menghasilkan uji checkpoint \textbf{gagal} per minggu kuliah.\\
+    \textbf{Untuk Memutuskan:} Menentukan materi mana yang perlu penguatan/reviu khusus di kelas kuliah.
+  }
+  \vspace{2mm}
+  \slidecard{Asisten Praktikum (Laboratorium)}{%
+    \textbf{Ingin Tahu:} Mahasiswa yang berulang kali gagal pengujian serta tren durasi eksekusinya.\\
+    \textbf{Untuk Memutuskan:} Memberikan pendampingan intensif (*mentoring*) saat sesi praktikum berlangsung.
+  }
+  \vspace{2mm}
+  \slidecard{Dosen Penanggung Jawab (PJ Praktikum)}{%
+    \textbf{Ingin Tahu:} Rata-rata berapa kali mahasiswa mengulang percobaan sebelum berhasil lulus per modul.\\
+    \textbf{Untuk Memutuskan:} Mengevaluasi tingkat kesulitan soal praktikum atau ambiguitas petunjuk modul.
+  }
+\end{minipage}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+% SLIDE 3: SKEMA BINTANG & GRAIN (NAYLA)
+% -----------------------------------------------------------------------------
+\setspeaker{Nayla Salsabila Fathianisa}
+\noindent{\Large\bfseries\sffamily\color{accentNavy} 2. Perancangan Skema Bintang \& Penegakan Grain}
+\hfill{\small\sffamily\color{brandTeal}\textbf{Tahap 2: Metodologi 4 Langkah Kimball}}
+\vspace{1mm}\hrule height 1pt\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.42\textwidth}
+  \slidecard[tealBg]{Kalimat Grain Resmi (Pondasi Utama):}{%
+    \large\bfseries\color{accentNavy}
+    ``Satu baris mewakili satu kali eksekusi pemeriksaan checkpoint oleh satu mahasiswa untuk satu modul praktikum pada waktu tertentu.''
+  }
+  \vspace{2.5mm}
+  \slidecard{Empat Keputusan Desain Kimball:}{%
+    \textbf{1. Proses Bisnis:} Pemeriksaan checkpoint otomatis di Workbench.\\
+    \textbf{2. Grain:} Satu kali eksekusi tes checkpoint per modul.\\
+    \textbf{3. Dimensi:} \texttt{dim\_tanggal}, \texttt{dim\_mahasiswa}, \texttt{dim\_modul}, dan \texttt{dim\_keanggotaan}.\\
+    \textbf{4. Measure:} \texttt{jumlah\_eksekusi} (1), \texttt{lulus} (0/1), \texttt{gagal} (0/1), dan \texttt{durasi\_detik}.
+  }
+  \vspace{2.5mm}
+  \slidecard[blueBg]{Uji Integritas Keselarasan Grain:}{%
+    \centering
+    \begin{tabularx}{\linewidth}{@{} c c >{\bfseries\color{successGreen}}c @{}}
+      \toprule
+      \texttt{baris\_fakta} & \texttt{kejadian\_sumber} & \texttt{selisih} \\
+      \midrule
+      0 & 0 & 0 (Sempurna) \\
+      \bottomrule
+    \end{tabularx}\\[1mm]
+    \footnotesize Terbukti tidak ada baris hilang maupun data duplikat!
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}
+  \textbf{\sffamily\color{accentNavy} Visualisasi Skema Bintang (\texttt{skema-bintang.png}):}\\[1.5mm]
+  \centering
+  \fbox{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax,height=98mm,keepaspectratio]{skema-bintang.png}}\\[1.5mm]
+  \footnotesize\itshape Tabel fakta berada di tengah, terhubung langsung ke empat tabel dimensi melalui surrogate key.
+\end{minipage}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+% SLIDE 4: HISTORI SCD TYPE 2 & PENANDA (RAIHAN)
+% -----------------------------------------------------------------------------
+\setspeaker{Raihan Azwar Faqih Wijaya}
+\noindent{\Large\bfseries\sffamily\color{accentNavy} 3. Dimensi Dinamis (SCD Type 2) \& Pelacakan Histori}
+\hfill{\small\sffamily\color{brandTeal}\textbf{Tahap 3: Menjaga Integritas Masa Lalu}}
+\vspace{1mm}\hrule height 1pt\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \slidecard[blueBg]{Prinsip Utama: Jangan Hapus Sejarah! Kolom Grup Pindah Kelas}{%
+    Jika mahasiswa berpindah kelompok praktikum di tengah semester dan kita menimpa data lamanya (SCD Type 1), maka seluruh riwayat kerja di grup lama akan hilang.\\
+    \textbf{Solusi:} \texttt{dim\_keanggotaan} menerapkan \textbf{SCD Type 2}:\\
+    $\bullet$ Versi lama ditutup masa berlakunya (\texttt{baris\_kini = FALSE}).\\
+    $\bullet$ Versi baru dibuka (\texttt{baris\_kini = TRUE}, \texttt{versi = versi + 1}).
+  }
+  \vspace{2.5mm}
+  \slidecard{Kebijakan SCD Terpadu Gudang Data:}{%
+    \small
+    \begin{tabularx}{\linewidth}{@{} l l c X @{}}
+      \toprule
+      \textbf{Dimensi} & \textbf{Atribut} & \textbf{Tipe} & \textbf{Alasan} \\
+      \midrule
+      \texttt{keanggotaan} & \texttt{grup, status} & \textbf{Type 2} & Evaluasi kelompok masa lalu tetap valid. \\
+      \texttt{mahasiswa} & \texttt{status\_akun} & Type 1 & Hanya perlu profil akun terkini. \\
+      \texttt{modul} & \texttt{judul\_modul} & Type 1 & Perbaikan redaksional berlaku surut. \\
+      \bottomrule
+    \end{tabularx}
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \textbf{\sffamily\color{accentNavy} Pembuktian Empat Angka Diagnostik Versi (PostgreSQL):}\\[1.5mm]
+  \begin{minipage}[t]{0.48\textwidth}
+    \diagbox{0}{kini\_ganda}
+    \vspace{0.5mm}
+    \scriptsize\centering Tidak ada member dengan $>1$ baris aktif.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \diagbox{0}{tanpa\_baris\_kini}
+    \vspace{0.5mm}
+    \scriptsize\centering Tidak ada member tanpa baris aktif.
+  \end{minipage}
+
+  \vspace{2.5mm}
+
+  \begin{minipage}[t]{0.48\textwidth}
+    \diagbox{0}{celah (gap)}
+    \vspace{0.5mm}
+    \scriptsize\centering Tidak ada jeda tanggal antar-versi.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \diagbox{0}{irisan (overlap)}
+    \vspace{0.5mm}
+    \scriptsize\centering Tidak ada tanggal tumpang tindih.
+  \end{minipage}
+
+  \vspace{3mm}
+  \slidecard[tealBg]{Hasil Pengujian Simulasi Pindah Grup:}{%
+    \textbf{Simulasi pada 3 Mahasiswa Terpilih:} Terbukti menghasilkan \textbf{4 angka nol sempurna} (0, 0, 0, 0). Garis waktu keanggotaan tertutup rapat tanpa celah dan tanpa konflik konsistensi.
+  }
+\end{minipage}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+% SLIDE 5: MULTI-FAKTA & DRILL-ACROSS (RAIHAN)
+% -----------------------------------------------------------------------------
+\setspeaker{Raihan Azwar Faqih Wijaya}
+\noindent{\Large\bfseries\sffamily\color{accentNavy} 4. Karakteristik Fakta \& Analisis Multi-Fakta (\textit{Drill-Across})}
+\hfill{\small\sffamily\color{brandTeal}\textbf{Tahap 4: Enterprise Bus Matrix}}
+\vspace{1mm}\hrule height 1pt\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+  \slidecard[blueBg]{Karakteristik Siklus Hidup Fakta:}{%
+    $\bullet$ \textbf{Jenis:} \textit{Transaction Fact Table}.\\
+    $\bullet$ \textbf{Kapan Lahir:} Seketika saat tombol uji checkpoint ditekan.\\
+    $\bullet$ \textbf{Pernah Diubah:} \textbf{Tidak pernah} (\textit{write-once / append-only}).
+  }
+  \vspace{2mm}
+  \slidecard{Sifat Keberdayajumlahan Keempat Measure:}{%
+    \small
+    $\bullet$ \texttt{jumlah\_eksekusi}: \textbf{Additive} (total beban eksekusi).\\
+    $\bullet$ \texttt{lulus} \& \texttt{gagal}: \textbf{Additive} (total keberhasilan/kegagalan).\\
+    $\bullet$ \texttt{durasi\_detik}: \textbf{Additive} (total durasi komputasi \& rerata).
+  }
+  \vspace{2mm}
+  \slidecard[tealBg]{Enterprise Bus Matrix:}{%
+    \centering\footnotesize
+    \begin{tabularx}{\linewidth}{@{} X c c c c @{}}
+      \toprule
+      \textbf{Proses Bisnis} & \textbf{Tgl} & \textbf{Mhs} & \textbf{Anggota} & \textbf{Modul} \\
+      \midrule
+      \textbf{Pemeriksaan Checkpoint (K5)} & \textbf{X} & \textbf{X} & \textbf{X} & \textbf{X} \\
+      Pengumpulan Tugas (K1--K4) & X & X & X & X \\
+      \bottomrule
+    \end{tabularx}
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}
+  \slidecard[blueBg]{Aturan Emas Ralph Kimball: Multi-Fakta}{%
+    \bfseries\color{accentNavy} DILARANG me-JOIN kedua tabel fakta secara langsung!\\
+    \normalfont\footnotesize Hubungan *many-to-many* antar-kejadian memicu duplikasi data (*Cartesian explosion*) dan galat *grain mismatch*.
+  }
+  \vspace{2mm}
+  \slidecard{Solusi: Kueri Drill-Across Terpisah \& Sandingkan:}{%
+    \begin{enumerate}[leftmargin=*,itemsep=0.5mm]
+      \item Ringkas \texttt{fakta\_checkpoint} per mahasiswa dan modul (CTE 1).
+      \item Ringkas \texttt{fakta\_pengumpulan} per mahasiswa dan modul (CTE 2).
+      \item Sandingkan kedua ringkasan melalui \textit{outer join} pada dimensi bersama (*conformed dimensions*).
+    \end{enumerate}
+    \vspace{1mm}
+    \textbf{Sampel Output Kueri Drill-Across:}
+    \centering\scriptsize
+    \begin{tabularx}{\linewidth}{@{} l X c c c @{}}
+      \toprule
+      \texttt{user\_id} & \texttt{judul\_modul} & \texttt{uji\_chk} & \texttt{kirim} & \texttt{nilai} \\
+      \midrule
+      \texttt{MHS-001} & Optimizer \& Strategi & 0 & 5 & --- \\
+      \texttt{MHS-003} & Deteksi Anomali & 0 & 3 & 87.0 \\
+      \texttt{MHS-003} & Missing Data & 0 & 2 & 91.0 \\
+      \bottomrule
+    \end{tabularx}
+  }
+\end{minipage}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+% SLIDE 6: DESAIN FISIKAL & INTEGRITAS (NAUFAL)
+% -----------------------------------------------------------------------------
+\setspeaker{Naufal Aziz Ferdian}
+\noindent{\Large\bfseries\sffamily\color{accentNavy} 5. Desain Fisikal \& Penegakan Integritas Database}
+\hfill{\small\sffamily\color{brandTeal}\textbf{Tahap 5: Efisiensi Penyimpanan \& Aturan Bisnis}}
+\vspace{1mm}\hrule height 1pt\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.46\textwidth}
+  \slidecard[tealBg]{Optimisasi Tipe Data: Efisiensi Ukuran Baris:}{%
+    \centering
+    {\large\bfseries\color{accentNavy} 149 Byte $\longrightarrow$ 118 Byte per Baris}\\[1mm]
+    {\bfseries\color{successGreen} Menghemat 31 Byte (\textasciitilde 21\% Penghematan Memori \& Disk!)}\\[1.5mm]
+    \small\raggedright
+    $\bullet$ \texttt{attempt\_id}: \texttt{TEXT} (37B) $\rightarrow$ \textbf{\texttt{UUID}} (16B) [Hemat 21B]\\
+    $\bullet$ \texttt{lulus, gagal}: \texttt{INT} (4B) $\rightarrow$ \textbf{\texttt{SMALLINT}} (2B) [Hemat 4B]\\
+    $\bullet$ \textbf{Urutan Kolom:} 8 byte (\texttt{TIMESTAMPTZ}), 4 byte (\texttt{INT}), lalu 2 byte (\texttt{SMALLINT}) untuk membuang \textit{alignment padding}.
+  }
+  \vspace{2.5mm}
+  \slidecard[blueBg]{Baris Bawaan (\textit{Zero-Key Default Row}):}{%
+    $\bullet$ \texttt{keanggotaan\_key = 0}: Mewakili mahasiswa yang belum/tidak terdaftar di kelas (\texttt{(tidak terdaftar)}).\\
+    $\bullet$ \texttt{tanggal\_key = 0}: Mewakili tanggal yang belum terjadi (\texttt{(belum terjadi)}). Menghindari Foreign Key NULL!
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}
+  \textbf{\sffamily\color{accentNavy} Tiga Aturan Validasi Bernama (\textit{Named CHECK Constraints}):}\\[2mm]
+  \slidecard{1. ck\_checkpoint\_penanda}{%
+    \textbf{Aturan:} \texttt{CHECK (lulus IN (0, 1) AND gagal IN (0, 1))}\\
+    \textbf{Uji Tolak:} \texttt{INSERT ... lulus = 99}\\
+    \textbf{Hasil:} \textcolor{successGreen}{\texttt{DITOLAK}} (\textit{violates check constraint "ck\_checkpoint\_penanda"})
+  }
+  \vspace{2mm}
+  \slidecard{2. ck\_checkpoint\_durasi}{%
+    \textbf{Aturan:} \texttt{CHECK (durasi\_detik >= 0)}\\
+    \textbf{Uji Tolak:} \texttt{INSERT ... durasi\_detik = -5.5}\\
+    \textbf{Hasil:} \textcolor{successGreen}{\texttt{DITOLAK}} (\textit{violates check constraint "ck\_checkpoint\_durasi"})
+  }
+  \vspace{2mm}
+  \slidecard{3. ck\_checkpoint\_jumlah}{%
+    \textbf{Aturan:} \texttt{CHECK (jumlah\_eksekusi >= 1)}\\
+    \textbf{Uji Tolak:} \texttt{INSERT ... jumlah\_eksekusi = 0}\\
+    \textbf{Hasil:} \textcolor{successGreen}{\texttt{DITOLAK}} (\textit{violates check constraint "ck\_checkpoint\_jumlah"})
+  }
+\end{minipage}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+% SLIDE 7: OPTIMISASI PERFORMA & TABEL AGREGAT (NAUFAL)
+% -----------------------------------------------------------------------------
+\setspeaker{Naufal Aziz Ferdian}
+\noindent{\Large\bfseries\sffamily\color{accentNavy} 6. Optimisasi Kueri Analitik \& Evaluasi Buffer}
+\hfill{\small\sffamily\color{brandTeal}\textbf{Tahap 6: Data Mart \& Trade-off Engineering}}
+\vspace{1mm}\hrule height 1pt\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \textbf{\sffamily\color{accentNavy} Tiga Kueri Representatif Beban Kerja:}\\[1.5mm]
+  \slidecard{Q1: Dosen (Agregasi Mingguan Per Modul)}{%
+    \texttt{fakta} JOIN \texttt{dim\_tanggal}, \texttt{dim\_modul} GROUP BY 1, 2. (50x/hari)
+  }
+  \vspace{1.5mm}
+  \slidecard{Q2: Mahasiswa (Riwayat Individual)}{%
+    \texttt{fakta} JOIN \texttt{dim\_mahasiswa}, \texttt{dim\_modul} WHERE \texttt{user\_id} = 'MHS-001'. (1000x/hari)
+  }
+  \vspace{1.5mm}
+  \slidecard{Q3: Asisten/Auditor (Pencarian Run Tunggal)}{%
+    Pencarian tepat berdasarkan \texttt{run\_id} spesifik. (100x/hari)
+  }
+  \vspace{2mm}
+  \slidecard[tealBg]{Tindakan yang Diputuskan TIDAK Dilakukan:}{%
+    \textbf{Partisi Bulanan (*Range Partitioning*):} Data saat ini di bawah puluhan ribu baris. Partisi pada data kecil adalah *premature optimization* yang justru memperlambat kueri Q2/Q3 karena harus memindai seluruh partisi (*all-partition scan*).
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \textbf{\sffamily\color{accentNavy} Solusi: Tabel Agregat \texttt{mart.agg\_checkpoint\_mingguan}}\\[1.5mm]
+  \slidecard[blueBg]{Hasil Benchmark Buffer \texttt{EXPLAIN (BUFFERS)}:}{%
+    \small
+    \begin{tabularx}{\linewidth}{@{} l c c c @{}}
+      \toprule
+      \textbf{Kondisi} & \textbf{Halaman Q1} & \textbf{Halaman Q2} & \textbf{Halaman Q3} \\
+      \midrule
+      Keadaan Awal & 6 & 3 & 1 \\
+      \textbf{Tabel Agregat} & \textbf{0} & 3 & 1 \\
+      \bottomrule
+    \end{tabularx}\\[1mm]
+    \footnotesize\textbf{Analisis:} Buffer Q1 terpangkas drastis menjadi 0 (atau 1 buffer) karena kueri langsung membaca tabel rekap tanpa multi-table join!
+  }
+  \vspace{2.5mm}
+  \slidecard{Analisis Trade-Off Teknikal:}{%
+    $\bullet$ \textbf{Yang Dibeli (Keuntungan):} Waktu respons kueri dashboard dosen instan, meniadakan beban CPU untuk join \& sorting data berulang.\\
+    $\bullet$ \textbf{Yang Dibayar (Biaya):} Penyimpanan disk tambahan untuk tabel agregat dan beban komputasi ETL saat melakukan rekapitulasi data.
+  }
+  \vspace{2.5mm}
+  \slidecard[tealBg]{Periksa Sendiri Rekonsiliasi:}{%
+    $\text{Selisih} = \sum(\text{total\_eksekusi}_{\text{mart}}) - \sum(\text{jumlah\_eksekusi}_{\text{fakta}}) = \mathbf{0}$.
+  }
+\end{minipage}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+% SLIDE 8: TEMUAN DATA, KETERBATASAN & PENUTUP (NAUFAL)
+% -----------------------------------------------------------------------------
+\setspeaker{Naufal Aziz Ferdian (Penutup)}
+\noindent{\Large\bfseries\sffamily\color{accentNavy} 7. Temuan Data, Keterbatasan \& Kesimpulan}
+\hfill{\small\sffamily\color{brandTeal}\textbf{Tahap 7: Evaluasi Kritis Proyek}}
+\vspace{1mm}\hrule height 1pt\vspace{3mm}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \slidecard[tealBg]{Satu Temuan Kunci dari Data Operasional:}{%
+    \large\bfseries\color{accentNavy}
+    Pemisahan Alur Uji Checkpoint Mandiri vs Pengumpulan Tugas Akhir\\[2mm]
+    \small\normalfont\color{primaryDark}
+    Data pengumpulan mencatat \textbf{1.457 kiriman} dari 270 mahasiswa, namun riwayat \texttt{checkpoint\_runs} masih \textbf{0 baris}.\\
+    \textbf{Insight Bisnis:} Sistem Workbench mengizinkan mahasiswa langsung mengumpulkan tugas tanpa kewajiban melewati checkpoint lokal terlebih dahulu.\\
+    \textbf{Dampak Desain:} Skema gudang data kami telah adaptif mengantisipasi kondisi ini dengan *conformed dimensions* dan baris bawaan (*zero-key*) agar kueri analitik lintas proses (*drill-across*) tetap dapat menyandingkan progres tanpa kehilangan data.
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \slidecard[blueBg]{Tiga Keterbatasan Data dan Rancangan:}{%
+    \textbf{1. Nilai Mahasiswa Sudah Ditukar:}\\
+    Nilai telah disamarkan antar-mahasiswa dalam tugas yang sama untuk mematuhi regulasi privasi (*ADR-071*).\\
+    \textbf{2. Perpindahan Grup adalah Simulasi:}\\
+    Perpindahan kelompok kerja praktikum menggunakan data sintetis terkontrol guna menguji ketahanan SCD Type 2.\\
+    \textbf{3. Ketiadaan Beban Konkurensi Riil Checkpoint:}\\
+    Pengujian performa berbasis pada struktur skema dan indeks (*structural benchmark*), belum mencerminkan beban konkurensi puncak saat ratusan mahasiswa menguji kode secara serentak sebelum tenggat.
+  }
+  \vspace{2.5mm}
+  \slidecard[lightBg]{Status Akhir \& Kesiapan Sistem:}{%
+    \centering
+    \textbf{\color{successGreen} Seluruh Script DDL, ETL, dan Bukti Berjalan 100\% di Database!}\\
+    \footnotesize Berkas pendukung: \texttt{ddl-gudang.sql}, \texttt{muat-gudang.sql}, \texttt{bukti.sql}, dan \texttt{portofolio.md}.\\[2mm]
+    \large\bfseries\color{accentNavy} Terima Kasih! Kami Siap Berdiskusi \& Menjawab Pertanyaan.
+  }
+\end{minipage}
+
+\end{document}

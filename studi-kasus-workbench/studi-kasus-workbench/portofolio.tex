@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+
+% =============================================================================
+% PAKET DASAR & TIPOGRAFI
+% =============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+
+% =============================================================================
+% WARNA & TEMA DESAIN
+% =============================================================================
+\usepackage{xcolor}
+\definecolor{primaryDark}{HTML}{0F172A}   % Slate 900 (Teks utama)
+\definecolor{accentNavy}{HTML}{1E3A8A}    % Blue 900 (Header institusi)
+\definecolor{brandTeal}{HTML}{0D9488}     % Teal 600 (Aksen Kimball)
+\definecolor{lightBg}{HTML}{F8FAFC}       % Slate 50 (Latar kotak)
+\definecolor{cardBorder}{HTML}{CBD5E1}    % Slate 300 (Border kartu)
+\definecolor{codeBg}{HTML}{F1F5F9}        % Slate 100 (Latar kode)
+\definecolor{successGreen}{HTML}{047857}  % Green 700 (Indikator sukses)
+\definecolor{boxBlueBg}{HTML}{EFF6FF}     % Blue 50
+\definecolor{boxBlueBorder}{HTML}{3B82F6} % Blue 500
+
+% =============================================================================
+% TABEL & STRUKTUR
+% =============================================================================
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+% Redefinisi label bahasa Indonesia tanpa paket babel eksternal
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+
+% Makro Kartu Info & Callout Box Elegan
+\newcommand{\infobox}[2]{%
+  \vspace{2.5mm}\noindent%
+  \setlength{\fboxsep}{3.5mm}\setlength{\fboxrule}{1pt}%
+  \fcolorbox{boxBlueBorder}{boxBlueBg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}%
+      {\bfseries\sffamily\color{accentNavy} #1}\\[1.5mm]%
+      \small\sffamily #2%
+    \end{minipage}%
+  }%
+  \vspace{2.5mm}%
+}
+
+\newcommand{\statcard}[2]{%
+  \setlength{\fboxsep}{3mm}\setlength{\fboxrule}{0.8pt}%
+  \fcolorbox{cardBorder}{lightBg}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      \centering%
+      {\bfseries\sffamily\color{accentNavy} #1}\\[1mm]%
+      #2%
+    \end{minipage}%
+  }%
+}
+
+% =============================================================================
+% LISTINGS (PENYOROTAN KODE SQL)
+% =============================================================================
+\usepackage{listings}
+\lstset{
+  language=SQL,
+  basicstyle=\ttfamily\footnotesize\color{primaryDark},
+  backgroundcolor=\color{codeBg},
+  keywordstyle=\bfseries\color{accentNavy},
+  commentstyle=\itshape\color{gray},
+  stringstyle=\color{brandTeal},
+  numbers=none,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  rulecolor=\color{cardBorder},
+  xleftmargin=2mm,
+  xrightmargin=2mm,
+  showstringspaces=false
+}
+
+% =============================================================================
+% HEADER & FOOTER
+% =============================================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{gray} Studi Kasus Gudang Data --- Kelompok K5}
+\fancyhead[R]{\small\sffamily\color{gray} Data Science Workbench}
+\fancyfoot[L]{\footnotesize\color{gray}\itshape Institut Teknologi Sumatera (ITERA)}
+\fancyfoot[R]{\small\sffamily\bfseries Halaman \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% =============================================================================
+% HYPERREF
+% =============================================================================
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accentNavy,
+  urlcolor=brandTeal,
+  citecolor=accentNavy,
+  pdfauthor={Nayla Salsabila Fathianisa, Raihan Azwar Faqih Wijaya, Naufal Aziz Ferdian},
+  pdftitle={Portofolio Studi Kasus Gudang Data - Kelompok K5},
+  pdfsubject={Pemeriksaan Checkpoint pada Data Science Workbench}
+}
+
+% =============================================================================
+% DOKUMEN UTAMA
+% =============================================================================
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% BANNER JUDUL & IDENTITAS
+% -----------------------------------------------------------------------------
+\noindent
+\setlength{\fboxsep}{6mm}\setlength{\fboxrule}{0pt}%
+\colorbox{accentNavy}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+    \centering
+    {\Large\bfseries\sffamily\color{white} PORTOFOLIO STUDI KASUS}\\[1.5mm]
+    {\huge\bfseries\sffamily\color{white} GUDANG DATA UNTUK WORKBENCH}\\[3mm]
+    {\large\sffamily\color{white!90} Topik Kelompok K5: Pemeriksaan Checkpoint (\texttt{sumber.checkpoint\_runs})}\\[1mm]
+    {\small\sffamily\color{white!80} Versi Dataset Kasus: \textbf{2026-10-08.2} \textbar\ Mata Kuliah: Pergudangan Data}
+  \end{minipage}%
+}
+
+\vspace{4mm}
+
+% IDENTITAS KELOMPOK DALAM KARTU
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \statcard{Anggota 1}{%
+    \small Nayla Salsabila Fathianisa\\[0.5mm]
+    \footnotesize\textit{Analisis Sumber \& Grain}
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \statcard{Anggota 2}{%
+    \small Raihan Azwar Faqih Wijaya\\[0.5mm]
+    \footnotesize\textit{SCD Type 2 \& Drill-Across}
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \statcard{Anggota 3}{%
+    \small Naufal Aziz Ferdian\\[0.5mm]
+    \footnotesize\textit{Fisikal, Constraint \& Optimisasi}
+  }
+\end{minipage}
+
+\vspace{5mm}
+
+% -----------------------------------------------------------------------------
+% 1. SUMBER DAN KEBUTUHAN
+% -----------------------------------------------------------------------------
+\section{Sumber dan Kebutuhan}
+
+\subsection{Angka Awal Operasional Workbench}
+Berdasarkan investigasi inventarisasi pada basis data operasional (OLTP \texttt{sumber}), diperoleh empat angka awal yang merangkum skala ekosistem pembelajaran:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{0.88\textwidth}{@{} >{\bfseries}c c c >{\bfseries}c @{}}
+  \toprule
+  Mahasiswa (\textit{Orang}) & Kelas Terbuka & Total Tugas Praktikum & Percobaan Kiriman Tugas \\
+  \midrule
+  270 & 5 & 58 & 1.457 \\
+  \bottomrule
+\end{tabularx}
+\caption{Empat Angka Awal Sistem Data Science Workbench}
+\end{table}
+
+\subsection{Tabel Sumber Utama \& Hasil Profiling}
+Kelompok K5 berfokus pada pemodelan proses bisnis \textbf{Pemeriksaan Checkpoint}. Tabel sumber utama yang dianalisis adalah \texttt{sumber.checkpoint\_runs}.
+\begin{lstlisting}
+SELECT COUNT(*) AS jumlah_baris FROM sumber.checkpoint_runs;
+-- Hasil: 0 baris
+\end{lstlisting}
+
+\noindent\textbf{Tiga Temuan Profiling Data Sumber:}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Data Riwayat Checkpoint Kosong (0 Baris):} Pada berkas \textit{seed-0} yang disediakan, tabel \texttt{checkpoint\_runs} bernilai 0 baris, menandakan fitur pengujian otomatis belum dijalankan oleh mahasiswa pada sesi awal. Ini merupakan temuan riil (\textit{edge case}) yang ditangani secara tangguh dalam pipeline.
+  \item \textbf{Tipe Kolom Waktu Mentah Berupa Teks:} Kolom \texttt{created\_at} bertipe \texttt{TEXT} (format string ISO-8601). Di gudang data, nilai ini dikonversi menjadi \texttt{TIMESTAMPTZ} dengan zona waktu lokal (\texttt{Asia/Jakarta}) sebelum dipetakan ke \texttt{dim\_tanggal}.
+  \item \textbf{Satuan Durasi dalam Milidetik Mentah:} Kolom \texttt{duration\_ms} bernilai integer milidetik. Demi kemudahan interpretasi analitik pengguna, metrik ini dikonversi menjadi \texttt{durasi\_detik} dengan format desimal presisi \texttt{NUMERIC(8,2)}.
+\end{enumerate}
+
+\subsection{Matriks Kebutuhan Stakeholder}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} p{3.2cm} X X @{}}
+  \toprule
+  \textbf{Siapa (Pengguna)} & \textbf{Ingin Tahu (Pertanyaan Analitik)} & \textbf{Untuk Memutuskan (Tindakan Bisnis)} \\
+  \midrule
+  \textbf{Dosen Pengampu} & Jumlah eksekusi checkpoint yang gagal pengujian per modul per minggu kuliah. & Modul praktikum mana yang paling banyak membuat mahasiswa kesulitan sehingga perlu materi penguatan di kelas. \\
+  \addlinespace
+  \textbf{Asisten Praktikum} & Mahasiswa yang sering gagal checkpoint serta tren durasi eksekusinya per kelas. & Memberikan pendampingan intensif (\textit{mentoring}) kepada mahasiswa yang mengalami kendala teknis di laboratorium. \\
+  \addlinespace
+  \textbf{Dosen PJ Praktikum} & Rerata rasio pengulangan uji checkpoint sebelum berhasil lulus per modul praktikum. & Mengevaluasi apakah instruksi modul terlalu ambigu atau \textit{test-case} checkpoint terlalu ketat. \\
+  \bottomrule
+\end{tabularx}
+\caption{Matriks Analisis Kebutuhan Stakeholder}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% 2. SKEMA BINTANG
+% -----------------------------------------------------------------------------
+\section{Skema Bintang (Star Schema)}
+
+\subsection{Empat Langkah Perancangan Dimensional Kimball}
+\begin{enumerate}[leftmargin=*,itemsep=1.2mm]
+  \item \textbf{Memilih Proses Bisnis:} Pemeriksaan checkpoint (eksekusi pengujian otomatis modul praktikum yang dipicu mahasiswa di Workbench).
+  \item \textbf{Menyatakan Grain:} Satu baris mewakili \textbf{satu kali eksekusi pemeriksaan checkpoint oleh satu mahasiswa untuk satu modul praktikum pada waktu tertentu}.
+  \item \textbf{Mengidentifikasi Dimensi:} Tanggal eksekusi (\texttt{dim\_tanggal}), Mahasiswa (\texttt{dim\_mahasiswa}), Modul praktikum (\texttt{dim\_modul}), dan Riwayat keanggotaan kelas (\texttt{dim\_keanggotaan}).
+  \item \textbf{Mengidentifikasi Measure:} \texttt{jumlah\_eksekusi} (1), \texttt{lulus} (0/1), \texttt{gagal} (0/1), dan \texttt{durasi\_detik} (desimal).
+\end{enumerate}
+
+\subsection{Diagram Relasi Skema Bintang}
+Berikut adalah visualisasi skema bintang terintegrasi yang menghubungkan tabel fakta \texttt{gudang.fakta\_checkpoint} dengan empat tabel dimensi:
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.92\textwidth]{skema-bintang.png}}
+  \caption{Diagram Skema Bintang Pemeriksaan Checkpoint (\texttt{skema-bintang.png})}
+\end{figure}
+
+\subsection{Uji Integritas Grain}
+Pengujian ini memastikan tidak ada baris ganda atau baris hilang antara sistem sumber dan gudang data:
+\begin{lstlisting}
+SELECT (SELECT COUNT(*) FROM gudang.fakta_checkpoint) AS baris_fakta,
+       (SELECT COUNT(*) FROM sumber.checkpoint_runs)  AS kejadian_sumber,
+       (SELECT COUNT(*) FROM gudang.fakta_checkpoint) - 
+       (SELECT COUNT(*) FROM sumber.checkpoint_runs)  AS selisih;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{0.6\textwidth}{@{} c c >{\bfseries}c @{}}
+  \toprule
+  \texttt{baris\_fakta} & \texttt{kejadian\_sumber} & \texttt{selisih} \\
+  \midrule
+  0 & 0 & 0 \\
+  \bottomrule
+\end{tabularx}
+\caption{Hasil Uji Keselarasan Grain (Selisih = 0)}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% 3. HISTORI DAN PENANDA (SCD TYPE 2)
+% -----------------------------------------------------------------------------
+\section{Histori dan Penanda (Slowly Changing Dimensions)}
+
+\subsection{Kebijakan Pelacakan Perubahan Atribut}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} l l c X @{}}
+  \toprule
+  \textbf{Dimensi} & \textbf{Atribut Berubah} & \textbf{Jenis SCD} & \textbf{Justifikasi Bisnis} \\
+  \midrule
+  \texttt{dim\_keanggotaan} & \texttt{grup} & \textbf{SCD Type 2} & Rekam jejak eksekusi checkpoint saat mahasiswa berada di kelompok lama harus tetap tercatat pada grup lamanya agar evaluasi kerja kelompok tetap akurat. \\
+  \addlinespace
+  \texttt{dim\_keanggotaan} & \texttt{status\_anggota} & \textbf{SCD Type 2} & Perubahan status (misal aktif menjadi tidak aktif/cuti) menentukan keabsahan nilai pada kurun waktu terkait. \\
+  \addlinespace
+  \texttt{dim\_mahasiswa} & \texttt{status\_akun} & SCD Type 1 & Hanya perlu mengetahui status akun mahasiswa saat ini tanpa melacak riwayat historis status akun. \\
+  \addlinespace
+  \texttt{dim\_modul} & \texttt{judul\_modul} & SCD Type 1 & Perubahan judul modul merupakan perbaikan redaksional yang berlaku surut. \\
+  \bottomrule
+\end{tabularx}
+\caption{Kebijakan SCD pada Gudang Data Workbench}
+\end{table}
+
+\subsection{Implementasi dan Pembuktian Empat Diagnostik Versi}
+Untuk menguji keandalan SCD Type 2, dilakukan simulasi perpindahan grup terhadap 3 anggota kelas terpilih melalui tabel perantara \texttt{staging\_keanggotaan\_perubahan}. Integritas dimensi divalidasi menggunakan empat kueri diagnostik:
+
+\begin{lstlisting}
+SELECT
+  (SELECT COUNT(*) FROM (SELECT member_id FROM gudang.dim_keanggotaan WHERE baris_kini
+                         GROUP BY 1 HAVING COUNT(*) > 1) t) AS kini_ganda,
+  (SELECT COUNT(*) FROM (SELECT member_id FROM gudang.dim_keanggotaan
+                         GROUP BY 1 HAVING COUNT(*) FILTER (WHERE baris_kini) = 0) t) AS tanpa_baris_kini,
+  COUNT(*) FILTER (WHERE selesai_berlaku < berikutnya) AS celah,
+  COUNT(*) FILTER (WHERE selesai_berlaku > berikutnya) AS irisan
+FROM (SELECT selesai_berlaku,
+             LEAD(mulai_berlaku) OVER (PARTITION BY member_id ORDER BY mulai_berlaku) AS berikutnya
+      FROM gudang.dim_keanggotaan) t
+WHERE berikutnya IS NOT NULL;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{0.75\textwidth}{@{} *{4}{>{\bfseries}c} @{}}
+  \toprule
+  \texttt{kini\_ganda} & \texttt{tanpa\_baris\_kini} & \texttt{celah (gap)} & \texttt{irisan (overlap)} \\
+  \midrule
+  \textcolor{successGreen}{0} & \textcolor{successGreen}{0} & \textcolor{successGreen}{0} & \textcolor{successGreen}{0} \\
+  \bottomrule
+\end{tabularx}
+\caption{Hasil Eksekusi Empat Diagnostik Versi SCD Type 2}
+\end{table}
+\noindent\textit{Keterangan: Seluruh nilai bernilai 0 membuktikan tidak ada duplikasi status aktif, tidak ada mahasiswa tanpa versi aktif, serta garis waktu versi tertutup rapat tanpa gap maupun overlap.}
+
+% -----------------------------------------------------------------------------
+% 4. JENIS FAKTA DAN SIFAT MEASURE
+% -----------------------------------------------------------------------------
+\section{Jenis Fakta dan Sifat Measure}
+
+\subsection{Karakteristik Siklus Hidup Fakta}
+Tabel fakta \texttt{gudang.fakta\_checkpoint} diklasifikasikan sebagai \textbf{Transaction Fact Table}:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Kapan Baris Diciptakan:} Baris lahir seketika (\textit{instantaneous}) saat mahasiswa menekan tombol uji checkpoint pada sistem Workbench dan hasil tes dikembalikan.
+  \item \textbf{Apakah Pernah Diubah:} \textbf{Tidak pernah} (\textit{write-once / append-only}). Hasil eksekusi checkpoint merupakan kejadian historis permanen yang tidak dapat dimodifikasi atau dibatalkan.
+\end{itemize}
+
+\subsection{Analisis Sifat Measure}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} l c X @{}}
+  \toprule
+  \textbf{Measure} & \textbf{Sifat (Additivity)} & \textbf{Penjelasan Matematis \& Bisnis} \\
+  \midrule
+  \texttt{jumlah\_eksekusi} & \textbf{Additive} & Dapat dijumlahkan secara valid di seluruh dimensi (per tanggal, mahasiswa, modul, kelas) untuk menghitung total beban eksekusi. \\
+  \addlinespace
+  \texttt{lulus} & \textbf{Additive} & Bernilai 1 jika berhasil lulus, 0 jika gagal. Penjumlahan menghasilkan total uji checkpoint yang sukses. \\
+  \addlinespace
+  \texttt{gagal} & \textbf{Additive} & Bernilai 1 jika pengujian gagal, 0 jika berhasil. Penjumlahan menghasilkan total uji checkpoint yang gagal. \\
+  \addlinespace
+  \texttt{durasi\_detik} & \textbf{Additive} & Dapat dijumlahkan untuk mengukur total durasi komputasi, atau dihitung rata-ratanya (\texttt{AVG}) untuk melihat performa modul. \\
+  \bottomrule
+\end{tabularx}
+\caption{Sifat Keberdayajumlahan Keempat Measure Fakta Checkpoint}
+\end{table}
+
+\subsection{Enterprise Data Warehouse Bus Matrix}
+Gudang data Workbench menghubungkan proses bisnis melalui dimensi bersama (\textit{conformed dimensions}):
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} X *{5}{>{\centering\arraybackslash}p{2.1cm}} @{}}
+  \toprule
+  \textbf{Proses Bisnis} & \textbf{Tanggal} & \textbf{Mahasiswa} & \textbf{Keanggotaan} & \textbf{Modul} & \textbf{Tugas} \\
+  \midrule
+  \textbf{Pemeriksaan Checkpoint (K5)} & \textbf{X} & \textbf{X} & \textbf{X} & \textbf{X} & --- \\
+  Pengumpulan Tugas (K1--K4) & X & X & X & X & X \\
+  \bottomrule
+\end{tabularx}
+\caption{Baris Bus Matrix Proses Bisnis Pemeriksaan Checkpoint}
+\end{table}
+
+\subsection{Analisis Multi-Fakta (\textit{Drill-Across})}
+\infobox{Aturan Emas Kimball untuk Multi-Fakta}{%
+Dua tabel fakta dari proses bisnis yang berbeda (\texttt{fakta\_checkpoint} dan \texttt{fakta\_pengumpulan}) \textbf{DILARANG di-JOIN secara langsung}. Hubungan \textit{many-to-many} antar-fakta akan memicu duplikasi baris (\textit{Cartesian explosion}) dan menghasilkan kalkulasi agregasi yang salah (\textit{grain mismatch}). Keduanya wajib diringkas terlebih dahulu pada dimensi bersama (\textit{conformed dimensions}), lalu hasilnya disandingkan melalui \textit{outer join}.%
+}
+
+\noindent\textbf{Pertanyaan Analitik Drill-Across:}
+\textit{``Bagaimana perbandingan antara keaktifan mahasiswa dalam menguji kode checkpoint dengan performa nilai akhir pengumpulan tugas pada setiap modul praktikum?''}
+
+\begin{lstlisting}
+WITH ringkasan_checkpoint AS (
+  SELECT mahasiswa_key, modul_key,
+         SUM(jumlah_eksekusi) AS total_uji_checkpoint,
+         SUM(lulus)           AS total_checkpoint_lulus
+  FROM   gudang.fakta_checkpoint
+  GROUP  BY mahasiswa_key, modul_key
+), ringkasan_pengumpulan AS (
+  SELECT fp.mahasiswa_key, dm.modul_key,
+         COUNT(fp.attempt_id) AS total_kiriman_tugas,
+         ROUND(AVG(fp.nilai) FILTER (WHERE fp.kiriman_final = 1), 1) AS rerata_nilai
+  FROM   gudang.fakta_pengumpulan fp
+  JOIN   gudang.dim_tugas dt ON dt.tugas_key = fp.tugas_key
+  JOIN   gudang.dim_modul dm ON dm.judul_modul = dt.modul
+  GROUP  BY fp.mahasiswa_key, dm.modul_key
+)
+SELECT m.user_id, md.judul_modul,
+       COALESCE(rc.total_uji_checkpoint, 0) AS total_uji_checkpoint,
+       COALESCE(rc.total_checkpoint_lulus, 0) AS total_checkpoint_lulus,
+       COALESCE(rp.total_kiriman_tugas, 0)   AS total_kiriman_tugas,
+       rp.rerata_nilai
+FROM   gudang.dim_mahasiswa m
+CROSS  JOIN gudang.dim_modul md
+LEFT   JOIN ringkasan_checkpoint rc 
+       ON rc.mahasiswa_key = m.mahasiswa_key AND rc.modul_key = md.modul_key
+LEFT   JOIN ringkasan_pengumpulan rp 
+       ON rp.mahasiswa_key = m.mahasiswa_key AND rp.modul_key = md.modul_key
+WHERE  rc.total_uji_checkpoint IS NOT NULL OR rp.total_kiriman_tugas IS NOT NULL
+ORDER  BY 1, 2 LIMIT 5;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} l X c c c c @{}}
+  \toprule
+  \texttt{user\_id} & \texttt{judul\_modul} & \texttt{total\_uji} & \texttt{total\_lulus} & \texttt{kiriman} & \texttt{rerata\_nilai} \\
+  \midrule
+  \texttt{MHS-001} & Optimizer dan Strategi Pelatihan & 0 & 0 & 5 & --- \\
+  \texttt{MHS-001} & Regularisasi dan Hyperparameter Tuning & 0 & 0 & 1 & --- \\
+  \texttt{MHS-002} & Optimizer dan Strategi Pelatihan & 0 & 0 & 2 & --- \\
+  \texttt{MHS-003} & Eksplorasi Data untuk Deteksi Anomali & 0 & 0 & 3 & 87.0 \\
+  \texttt{MHS-003} & Penanganan Missing Data & 0 & 0 & 2 & 91.0 \\
+  \bottomrule
+\end{tabularx}
+\caption{Sampel Hasil Kueri Drill-Across Menghubungkan Checkpoint dan Nilai Tugas}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% 5. DESAIN FISIKAL
+% -----------------------------------------------------------------------------
+\section{Desain Fisikal dan Integritas Data}
+
+\subsection{Kamus Tipe Data dan Optimasi Ukuran Baris}
+Untuk meminimalkan konsumsi I/O disk dan mengoptimalkan kepadatan baris dalam \textit{buffer page} 8 kB PostgreSQL, diterapkan tiga strategi perbaikan tipe data fisik:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} l p{2.8cm} p{2.8cm} X @{}}
+  \toprule
+  \textbf{Kolom} & \textbf{Tipe Awal} & \textbf{Tipe Optimasi} & \textbf{Bukti dan Alasan Efisiensi} \\
+  \midrule
+  \texttt{attempt\_id} & \texttt{TEXT} (37 byte) & \textbf{\texttt{UUID}} (16 byte) & 1.457 dari 1.457 baris sumber berbentuk pola UUID (\texttt{regex}). Hemat 21 byte per baris. \\
+  \addlinespace
+  \texttt{lulus, gagal} & \texttt{INTEGER} (4 byte) & \textbf{\texttt{SMALLINT}} (2 byte) & Nilai penanda hanya 0 atau 1, cukup ditampung tipe 2 byte. Hemat 4 byte per baris. \\
+  \addlinespace
+  \textit{Urutan Kolom} & Acak / Bebas & \textbf{8, 4, 2 byte} & Kolom diurutkan mulai dari tipe 8 byte (\texttt{TIMESTAMPTZ}), 4 byte (\texttt{INT}), lalu 2 byte (\texttt{SMALLINT}) guna menghilangkan \textit{memory alignment padding}. \\
+  \bottomrule
+\end{tabularx}
+\caption{Kamus Tipe Data dan Optimasi Fisik PostgreSQL}
+\end{table}
+
+\noindent
+\statcard{Efisiensi Penyimpanan Fisik Baris}{%
+  Dari \textbf{149 byte} (sebelum optimasi) menjadi \textbf{118 byte} (sesudah optimasi).\\
+  \textcolor{brandTeal}{\textbf{Menghemat 31 byte per baris (\textasciitilde 21\% efisiensi memori dan disk).}}
+}
+
+\vspace{3mm}
+
+\subsection{Penegakan Integritas Melalui Named CHECK Constraint}
+Untuk mencegah anomali data di gudang data, dipasang tiga aturan validasi bernama (\textit{named constraint}) dan diuji dengan perintah yang sengaja dirancang salah:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} l c X X @{}}
+  \toprule
+  \textbf{Nama Constraint} & \textbf{Pelanggaran Awal} & \textbf{Perintah SQL yang Ditolak} & \textbf{Pesan Galat PostgreSQL} \\
+  \midrule
+  \texttt{ck\_checkpoint\_penanda} & 0 & \texttt{INSERT} dengan \texttt{lulus = 99} & \texttt{ERROR: violates check constraint "ck\_checkpoint\_penanda"} \\
+  \addlinespace
+  \texttt{ck\_checkpoint\_durasi} & 0 & \texttt{INSERT} dengan \texttt{durasi\_detik = -5.5} & \texttt{ERROR: violates check constraint "ck\_checkpoint\_durasi"} \\
+  \addlinespace
+  \texttt{ck\_checkpoint\_jumlah} & 0 & \texttt{INSERT} dengan \texttt{jumlah\_eksekusi = 0} & \texttt{ERROR: violates check constraint "ck\_checkpoint\_jumlah"} \\
+  \bottomrule
+\end{tabularx}
+\caption{Hasil Pengujian Penolakan Constraint Integritas Fisikal}
+\end{table}
+
+\subsection{Baris Bawaan (\textit{Zero-Key Default Row})}
+Guna mencegah adanya \textit{Foreign Key} bernilai \texttt{NULL} yang merusak operasi \textit{inner join}, didefinisikan dua baris bawaan kunci 0:
+\begin{enumerate}[leftmargin=*]
+  \item \texttt{keanggotaan\_key = 0}: Mewakili kondisi mahasiswa yang menjalankan uji checkpoint namun belum atau tidak terdaftar secara resmi di kelas mana pun (\texttt{(tidak terdaftar)}).
+  \item \texttt{tanggal\_key = 0}: Mewakili tanggal kejadian yang belum diketahui atau belum terjadi (\texttt{(belum terjadi)}), mengarah ke tanggal bawaan \texttt{'9999-12-31'}.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% 6. OPTIMISASI
+% -----------------------------------------------------------------------------
+\section{Optimisasi dan Pengujian Performa}
+
+\subsection{Tiga Kueri Representatif Beban Kerja}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} c l X c @{}}
+  \toprule
+  \textbf{Kode} & \textbf{Peran Pengguna} & \textbf{Pola Kueri} & \textbf{Frekuensi/Hari} \\
+  \midrule
+  \textbf{Q1} & Dosen / Koordinator & Agregasi mingguan aktivitas checkpoint per modul (\texttt{fakta} JOIN \texttt{dim\_tanggal}, \texttt{dim\_modul}, GROUP BY \texttt{minggu\_kuliah}, \texttt{judul\_modul}). & \textasciitilde 50 \\
+  \addlinespace
+  \textbf{Q2} & Mahasiswa & Riwayat eksekusi checkpoint individu (\texttt{fakta} JOIN \texttt{dim\_mahasiswa}, \texttt{dim\_modul} WHERE \texttt{user\_id = 'MHS-001'} ORDER BY \texttt{waktu\_eksekusi DESC}). & \textasciitilde 1.000 \\
+  \addlinespace
+  \textbf{Q3} & Asisten / Auditor & Pencarian rincian run tunggal berdasarkan natural key (\texttt{fakta} JOIN dimensi WHERE \texttt{run\_id = '0006ac77-...'}). & \textasciitilde 100 \\
+  \bottomrule
+\end{tabularx}
+\caption{Daftar Tiga Kueri Representatif Beban Kerja Gudang Data}
+\end{table}
+
+\subsection{Evaluasi Penggunaan Buffer Memori (Shared Hit Pages)}
+Pengukuran dilakukan menggunakan perintah \texttt{EXPLAIN (ANALYZE, BUFFERS)} sebelum dan sesudah penerapan tabel agregat:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} p{4.2cm} c c c X X @{}}
+  \toprule
+  \textbf{Tindakan Optimisasi} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Yang Dibeli (Keuntungan)} & \textbf{Yang Dibayar (Biaya)} \\
+  \midrule
+  \textbf{Keadaan Awal} & 6 & 3 & 1 & Kondisi dasar (\textit{baseline}) & --- \\
+  \addlinespace
+  \textbf{Tabel Agregat} \newline (\texttt{mart.agg\_checkpoint\_mingguan}) & \textbf{0} & 3 & 1 & Mengeliminasi beban 3-way table JOIN dan agregasi besar pada dashboard mingguan dosen (Q1). & Ruang disk tambahan untuk tabel agregat dan beban komputasi ETL saat penyegaran data. \\
+  \bottomrule
+\end{tabularx}
+\caption{Matriks Perbandingan Halaman Buffer dan Analisis Trade-off}
+\end{table}
+
+\subsection{Tindakan yang Diputuskan TIDAK Dilakukan dan Alasannya}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Partisi Tabel (\textit{Range Partitioning} per Bulan/Semester):} Volume transaksi checkpoint pada skala operasional semesteran berada di bawah puluhan ribu baris (jauh di bawah ambang jutaan baris di mana partisi memberikan manfaat pemangkasan I/O). Menerapkan partisi justru menambah \textit{overhead} katalog query planner, memperumit penegakan integritas kunci unik (\texttt{run\_id}), serta berpotensi memperlambat Q2 dan Q3 karena harus memindai seluruh partisi (\textit{all-partition scan}) jika filter waktu tidak disertakan.
+  \item \textbf{Indeks Sekunder Tambahan pada \texttt{mahasiswa\_key}:} Kolom \texttt{mahasiswa\_key} sudah menempati posisi pertama pada \textit{composite primary key} \texttt{pk\_fakta\_checkpoint (mahasiswa\_key, modul\_key, run\_id)}. PostgreSQL secara otomatis memanfaatkan indeks ini untuk kueri Q2 tanpa perlu indeks terpisah yang memperlambat proses \textit{insert} ETL.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% 7. TEMUAN DAN KETERBATASAN
+% -----------------------------------------------------------------------------
+\section{Temuan dan Keterbatasan}
+
+\subsection{Satu Temuan Utama dari Data}
+Dari hasil profiling data operasional, tabel \texttt{sumber.checkpoint\_runs} memiliki \textbf{0 baris} pada dataset awal (\textit{seed-0}), berbanding terbalik dengan tabel \texttt{sumber.submission\_attempts} yang mencatat \textbf{1.457 baris kiriman tugas} dari 270 mahasiswa pada 58 tugas. Hal ini mengindikasikan bahwa sistem mengizinkan mahasiswa mengumpulkan tugas akhir tanpa kewajiban menjalankan pengujian bertahap (\textit{checkpoint verification}) terlebih dahulu. Oleh karena itu, skema gudang data dirancang adaptif dengan \textit{conformed dimensions} dan baris bawaan (\textit{zero-key}) agar kueri analitik lintas proses (\textit{drill-across}) tetap dapat menyandingkan progres pengujian dan nilai akhir secara konsisten tanpa kehilangan baris data.
+
+\subsection{Keterbatasan Data dan Rancangan}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Pertukaran Nilai:} Nilai pada dataset sudah disamarkan dan ditukar antar-mahasiswa di dalam tugas yang sama untuk menjaga kerahasiaan (\textit{ADR-071}).
+  \item \textbf{Simulasi Perpindahan Grup:} Perpindahan grup kelas pada \texttt{dim\_keanggotaan} merupakan simulasi sintetis guna menguji mekanisme SCD Type 2.
+  \item \textbf{Ketiadaan Beban Konkurensi Riil Checkpoint:} Karena tabel sumber checkpoint belum memiliki riwayat eksekusi riil, pengujian beban kueri analitik bersandar pada optimasi struktural skema dan indeks, belum mencerminkan pola beban konkurensi puncak (\textit{peak concurrency}) saat ratusan mahasiswa menjalankan checkpoint secara serentak menjelang batas akhir pengumpulan praktikum.
+\end{enumerate}
+
+\end{document}
