@@ -12,22 +12,23 @@
 -- dbname dan schema asalnya: kedua sumber tambahan memakai schema public.
 -- =============================================================================
 
+\set on_error_stop on
 SET client_min_messages = warning;   -- sembunyikan NOTICE dari ... IF EXISTS
 
 CREATE EXTENSION IF NOT EXISTS postgres_fdw;
 
 CREATE SERVER IF NOT EXISTS src_barat FOREIGN DATA WRAPPER postgres_fdw
-  OPTIONS (host 'pgd_source', port '5432', dbname 'nusamart_barat');
+  OPTIONS (host 'localhost', port '5433', dbname 'nusamart_barat');
 CREATE SERVER IF NOT EXISTS src_timur FOREIGN DATA WRAPPER postgres_fdw
-  OPTIONS (host 'pgd_source', port '5432', dbname 'nusamart_timur');
+  OPTIONS (host 'localhost', port '5433', dbname 'nusamart_timur');
 
 DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER src_barat;
 CREATE USER MAPPING FOR CURRENT_USER SERVER src_barat
-  OPTIONS (user 'praktikum', password 'NyamuK123');
+  OPTIONS (user 'praktikum', password :'sandi');
 
 DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER src_timur;
 CREATE USER MAPPING FOR CURRENT_USER SERVER src_timur
-  OPTIONS (user 'praktikum', password 'NyamuK123');
+  OPTIONS (user 'praktikum', password :'sandi');
 
 DROP SCHEMA IF EXISTS src_barat CASCADE;
 CREATE SCHEMA src_barat;
