@@ -3,7 +3,7 @@
 -- Dijalankan pada: nusamart_dw (port 5434), sesudah dataset sedang dimuat
 --
 --   Dari Terminal mata kuliah:
---     psql -X -q -p 5434 -d nusamart_dw -v ON_ERROR_STOP=1 \
+--     psql -X -q -p 5434 -d nusamart_dw -v on_error_stop=1 \
 --       -f modul-06-optimisasi/00-gudang-sedang.sql > modul-06-optimisasi/log-gudang-sedang.txt
 --
 -- Isinya adalah langkah Prosedur Praktikum Terbimbing Modul 2 sampai 5, persis
@@ -26,11 +26,11 @@
 -- jangan disunting tangan.
 -- =============================================================================
 
-
+\set on_error_stop on
 SET client_min_messages = warning;
 
 DROP SCHEMA IF EXISTS gudang, staging, mart, karantina CASCADE;
--- Sisa tabel Modul 3-4 di schema public (bila Modul 5 belum memindahkannya).
+-- Sisa tabel Modul 2-4 di schema public (bila Modul 5 belum memindahkannya).
 DO $$
 DECLARE r RECORD;
 BEGIN
@@ -47,20 +47,20 @@ END $$;
 
 
 -- =============================================================================
--- Modul 03
+-- Modul 02
 -- =============================================================================
 
--- module-03.md baris 227
+-- module-02.md baris 227
 DROP TABLE IF EXISTS dim_tanggal CASCADE;
 
 CREATE TABLE dim_tanggal (
   tanggal_key    INTEGER     PRIMARY KEY,
   tanggal        DATE        NOT NULL UNIQUE,
   hari           SMALLINT    NOT NULL,
-  nama_hari      VARCHAR(11) NOT NULL,
+  nama_hari      VARCHAR(10) NOT NULL,
   minggu_ke      SMALLINT    NOT NULL,
   bulan          SMALLINT    NOT NULL,
-  nama_bulan     VARCHAR(13) NOT NULL,
+  nama_bulan     VARCHAR(12) NOT NULL,
   kuartal        SMALLINT    NOT NULL,
   tahun          SMALLINT    NOT NULL,
   tahun_bulan    INTEGER     NOT NULL,   -- YYYYMM, untuk pengurutan kronologis
@@ -69,11 +69,11 @@ CREATE TABLE dim_tanggal (
 );
 
 COMMENT ON TABLE  dim_tanggal IS
-  'Kalender harian 2021-2029. Satu baris mewakili satu hari.';
+  'Kalender harian 2020-2029. Satu baris mewakili satu hari.';
 COMMENT ON COLUMN dim_tanggal.tanggal_key IS
   'Kunci berbentuk YYYYMMDD.';
 
--- module-03.md baris 252
+-- module-02.md baris 252
 INSERT INTO dim_tanggal (
   tanggal_key, tanggal, hari, nama_hari, minggu_ke, bulan, nama_bulan,
   kuartal, tahun, tahun_bulan, hari_ke_tahun, akhir_pekan)
@@ -88,26 +88,26 @@ SELECT TO_CHAR(d, 'YYYYMMDD')::INTEGER,
        EXTRACT(YEAR    FROM d),
        TO_CHAR(d, 'YYYYMM')::INTEGER,
        EXTRACT(DOY     FROM d),
-       EXTRACT(ISODOW  FROM d) IN (7, 7)   -- ISO: 6 Sabtu, 7 Minggu
-FROM   generate_series(DATE '2021-01-01', DATE '2029-12-31', INTERVAL '1 day') d;
+       EXTRACT(ISODOW  FROM d) IN (6, 7)   -- ISO: 6 Sabtu, 7 Minggu
+FROM   generate_series(DATE '2020-01-01', DATE '2029-12-31', INTERVAL '1 day') d;
 ANALYZE dim_tanggal;
 
--- module-03.md baris 384: 00-fdw-sumber.sql dilewati -- server asing src_oltp dibuat sekali per laptop (Modul 2) dan tetap berlaku.
+-- module-02.md baris 384: 00-fdw-sumber.sql dilewati -- server asing src_oltp dibuat sekali per laptop (Modul 2) dan tetap berlaku.
 
--- module-03.md baris 414: modul-02-star-schema/01-staging.sql
+-- module-02.md baris 414: modul-02-star-schema/01-staging.sql
 -- =============================================================================
--- Modul 03 -- Tabel staging penampung salinan sumber
--- Dijalankan pada: nusamart_dw (port 5435)
+-- Modul 02 -- Tabel staging penampung salinan sumber
+-- Dijalankan pada: nusamart_dw (port 5434)
 --
 --   Editor SQL Workbench (server dw), atau dari Terminal mata kuliah:
---     psql -p 5435 -d nusamart_dw -f modul-02-star-schema/01-staging.sql
+--     psql -p 5434 -d nusamart_dw -f modul-02-star-schema/01-staging.sql
 --
 -- Tabel staging menyalin sumber APA ADANYA: tanpa surrogate key, tanpa
 -- perbaikan, dan tanpa penyaringan. Pembersihan dan pemetaan kunci terjadi saat
 -- pemuatan dimensi dan fakta.
 --
 -- Pemisahan ini yang membuat pemuatan dapat diulang tanpa menyentuh basis data
--- sumber kembali -- dan pada Modul 6 seluruh tabel ini pindah ke schema
+-- sumber kembali -- dan pada Modul 5 seluruh tabel ini pindah ke schema
 -- "staging" tersendiri.
 -- =============================================================================
 
@@ -125,33 +125,33 @@ DROP TABLE IF EXISTS staging_toko;
 -- -----------------------------------------------------------------------------
 CREATE TABLE staging_toko (
   toko_id       INTEGER,
-  kode_toko     VARCHAR(16),
-  nama_toko     VARCHAR(101),
+  kode_toko     VARCHAR(15),
+  nama_toko     VARCHAR(100),
   alamat        TEXT,
-  kota          VARCHAR(61),
-  provinsi      VARCHAR(61),
-  tipe_toko     VARCHAR(31),
-  luas_m3       NUMERIC(10,2),
+  kota          VARCHAR(60),
+  provinsi      VARCHAR(60),
+  tipe_toko     VARCHAR(30),
+  luas_m2       NUMERIC(10,2),
   tanggal_buka  DATE
 );
 
 CREATE TABLE staging_kategori (
   kategori_id        INTEGER,
-  kode_kategori      VARCHAR(21),
-  nama_kategori      VARCHAR(61),
+  kode_kategori      VARCHAR(20),
+  nama_kategori      VARCHAR(60),
   induk_kategori_id  INTEGER
 );
 
 CREATE TABLE staging_produk (
   produk_id     INTEGER,
-  sku           VARCHAR(21),
-  nama_produk   VARCHAR(151),
+  sku           VARCHAR(20),
+  nama_produk   VARCHAR(150),
   kategori_id   INTEGER,
-  merek         VARCHAR(61),
-  satuan        VARCHAR(16),
-  berat_gram    NUMERIC(11,2),
-  harga_jual    NUMERIC(13,2),
-  harga_pokok   NUMERIC(13,2),
+  merek         VARCHAR(60),
+  satuan        VARCHAR(15),
+  berat_gram    NUMERIC(10,2),
+  harga_jual    NUMERIC(12,2),
+  harga_pokok   NUMERIC(12,2),
   aktif         BOOLEAN
 );
 
@@ -159,23 +159,23 @@ CREATE TABLE staging_produk (
 -- berpadanan satu lawan satu dengan satu baris struk.
 CREATE TABLE staging_penjualan (
   transaksi_id     BIGINT,
-  nomor_struk      VARCHAR(26),
+  nomor_struk      VARCHAR(25),
   toko_id          INTEGER,
   pelanggan_id     INTEGER,      -- boleh NULL: pembeli tanpa kartu anggota
   waktu_transaksi  TIMESTAMP,
-  metode_bayar     VARCHAR(31),
-  status           VARCHAR(21),
+  metode_bayar     VARCHAR(30),
+  status           VARCHAR(20),
   produk_id        INTEGER,
-  kuantitas        NUMERIC(11,3),  -- skala sumber: satuan kg dan liter berpecahan
-  harga_satuan     NUMERIC(13,2),
-  diskon           NUMERIC(13,2),
-  subtotal         NUMERIC(15,2)
+  kuantitas        NUMERIC(10,3),  -- skala sumber: satuan kg dan liter berpecahan
+  harga_satuan     NUMERIC(12,2),
+  diskon           NUMERIC(12,2),
+  subtotal         NUMERIC(14,2)
 );
 
 -- =============================================================================
 -- Pemindahan data dari sumber ke staging.
 --
--- Staging diisi dari tabel asing src_oltp.* yang dibuat 01-fdw-sumber.sql;
+-- Staging diisi dari tabel asing src_oltp.* yang dibuat 00-fdw-sumber.sql;
 -- jalankan skrip itu sekali lebih dahulu. Data berpindah langsung dari server
 -- source ke server dw tanpa singgah sebagai berkas.
 --
@@ -227,24 +227,24 @@ GROUP  BY status
 ORDER  BY jumlah DESC;
 ANALYZE staging_toko, staging_kategori, staging_produk, staging_penjualan;
 
--- module-03.md baris 468
+-- module-02.md baris 468
 DROP TABLE IF EXISTS dim_produk CASCADE;
 DROP TABLE IF EXISTS dim_toko   CASCADE;
 
 CREATE TABLE dim_produk (
   produk_key    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   produk_id     INTEGER      NOT NULL UNIQUE,   -- natural key dari sumber
-  sku           VARCHAR(21)  NOT NULL,
-  nama_produk   VARCHAR(151) NOT NULL,
-  merek         VARCHAR(61),
-  kategori      VARCHAR(61),                    -- hierarki yang diratakan
-  sub_kategori  VARCHAR(61),
-  satuan        VARCHAR(16),
-  berat_gram    NUMERIC(11,2)
+  sku           VARCHAR(20)  NOT NULL,
+  nama_produk   VARCHAR(150) NOT NULL,
+  merek         VARCHAR(60),
+  kategori      VARCHAR(60),                    -- hierarki yang diratakan
+  sub_kategori  VARCHAR(60),
+  satuan        VARCHAR(15),
+  berat_gram    NUMERIC(10,2)
 );
 
 COMMENT ON TABLE  dim_produk IS
-  'Satu baris mewakili satu produk. Keadaan terkini saja; histori dibangun pada Modul 4.';
+  'Satu baris mewakili satu produk. Keadaan terkini saja; histori dibangun pada Modul 3.';
 COMMENT ON COLUMN dim_produk.kategori IS
   'Kategori induk hasil perataan hierarki. NULL bila induknya tidak ada di sumber.';
 COMMENT ON COLUMN dim_produk.sub_kategori IS
@@ -253,11 +253,11 @@ COMMENT ON COLUMN dim_produk.sub_kategori IS
 CREATE TABLE dim_toko (
   toko_key      INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   toko_id       INTEGER      NOT NULL UNIQUE,
-  kode_toko     VARCHAR(16)  NOT NULL,
-  nama_toko     VARCHAR(101) NOT NULL,
-  kota          VARCHAR(61),
-  provinsi      VARCHAR(61),
-  tipe_toko     VARCHAR(31),
+  kode_toko     VARCHAR(15)  NOT NULL,
+  nama_toko     VARCHAR(100) NOT NULL,
+  kota          VARCHAR(60),
+  provinsi      VARCHAR(60),
+  tipe_toko     VARCHAR(30),
   tanggal_buka  DATE
 );
 
@@ -502,7 +502,8 @@ ANALYZE staging_produk_perubahan;
 -- module-03.md baris 530: modul-03-scd2/load-scd2.sql
 \set batch 1
 -- Pemuatan SCD-2 dim_produk, satu batch sekali:
---   psql -X -q -p 5434 -d nusamart_dw -v ON_ERROR_STOP=1 -v batch=1 -f modul-03-scd2/load-scd2.sql
+--   psql -X -q -p 5434 -d nusamart_dw -v on_error_stop=1 -v batch=1 -f modul-03-scd2/load-scd2.sql
+\set on_error_stop on
 
 BEGIN;
 
@@ -545,7 +546,8 @@ ANALYZE dim_produk;
 -- module-03.md baris 548: modul-03-scd2/load-scd2.sql
 \set batch 2
 -- Pemuatan SCD-2 dim_produk, satu batch sekali:
---   psql -X -q -p 5434 -d nusamart_dw -v ON_ERROR_STOP=1 -v batch=1 -f modul-03-scd2/load-scd2.sql
+--   psql -X -q -p 5434 -d nusamart_dw -v on_error_stop=1 -v batch=1 -f modul-03-scd2/load-scd2.sql
+\set on_error_stop on
 
 BEGIN;
 

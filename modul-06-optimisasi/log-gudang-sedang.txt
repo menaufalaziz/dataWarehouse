@@ -1,0 +1,138 @@
+       tabel       | baris  
+-------------------+--------
+ staging_kategori  |     16
+ staging_penjualan | 100000
+ staging_produk    | 180000
+ staging_toko      |    240
+(4 rows)
+
+ status  | jumlah 
+---------+--------
+ SELESAI |  97447
+ BATAL   |   2061
+ PENDING |    492
+(3 rows)
+
+ baris_dimensi | produk_berbeda | baris_kini | versi_tertinggi | harga_kosong 
+---------------+----------------+------------+-----------------+--------------
+        180000 |         180000 |     180000 |               1 |            0
+(1 row)
+
+    nama_constraint    |    jenis    
+-----------------------+-------------
+ dim_produk_pkey       | primary key
+ ex_dim_produk_rentang | exclusion
+(2 rows)
+
+ produk_id |    sku     |        nama_produk        
+-----------+------------+---------------------------
+     23912 | SKU0023912 | Libero Praesentium isi 12
+(1 row)
+
+ batch | berlaku_sejak |      kategori       | harga_jual |                    catatan                    
+-------+---------------+---------------------+------------+-----------------------------------------------
+     1 | 2024-03-01    | Rumah Tangga        |  433127.25 | Penyesuaian harga triwulan pertama
+     2 | 2024-08-15    | Makanan dan Minuman |  433127.25 | Penataan ulang kategori oleh bagian pemasaran
+(2 rows)
+
+ versi | harga_jual |   kategori   | mulai_berlaku | selesai_berlaku | baris_kini 
+-------+------------+--------------+---------------+-----------------+------------
+     1 |  386720.76 | Rumah Tangga | 2020-01-01    | 2024-03-01      | f
+     2 |  433127.25 | Rumah Tangga | 2024-03-01    | 9999-12-31      | t
+(2 rows)
+
+ versi | harga_jual |      kategori       | mulai_berlaku | selesai_berlaku | baris_kini 
+-------+------------+---------------------+---------------+-----------------+------------
+     1 |  386720.76 | Rumah Tangga        | 2020-01-01    | 2024-03-01      | f
+     2 |  433127.25 | Rumah Tangga        | 2024-03-01    | 2024-08-15      | f
+     3 |  433127.25 | Makanan dan Minuman | 2024-08-15    | 9999-12-31      | t
+(3 rows)
+
+ baris_fakta |  nilai_total   
+-------------+----------------
+       97939 | 30747231324.69
+(1 row)
+
+ kombinasi_muncul | kombinasi_kartesian 
+------------------+---------------------
+               30 |                  30
+(1 row)
+
+ baris | mulai_pertama | selesai_terakhir 
+-------+---------------+------------------
+    24 | 2024-02-21    | 2025-12-11
+(1 row)
+
+ baris_fakta | flag_key_kosong 
+-------------+-----------------
+       97939 |               0
+(1 row)
+
+ status | kombinasi_tak_terpakai 
+--------+------------------------
+ BATAL  |                     10
+(1 row)
+
+ kombinasi_ganda 
+-----------------
+               0
+(1 row)
+
+ kode_promo | jumlah_produk | lama_hari | perkiraan_baris 
+------------+---------------+-----------+-----------------
+ PRM0004    |           208 |        30 |            6240
+ PRM0006    |           211 |        28 |            5908
+ PRM0001    |           249 |        20 |            4980
+ PRM0009    |           189 |        23 |            4347
+ PRM0017    |            92 |        29 |            2668
+ PRM0007    |           113 |        16 |            1808
+ PRM0012    |           157 |         9 |            1413
+ PRM0002    |            94 |        12 |            1128
+(8 rows)
+
+   mulai    |  selesai   | jumlah_hari | jumlah_produk | jumlah_toko 
+------------+------------+-------------+---------------+-------------
+ 2024-01-01 | 2024-02-29 |          60 |           100 |          20
+(1 row)
+
+ baris_staging | baris_fakta | toko | produk | hari | saldo_tidak_konsisten 
+---------------+-------------+------+--------+------+-----------------------
+        120000 |      120000 |   20 |    100 |   60 |                     0
+(1 row)
+
+ baris_factless | promosi_termuat | produk_tercakup | hari_tercakup 
+----------------+-----------------+-----------------+---------------
+          28492 |               8 |            1308 |           136
+(1 row)
+
+ table_schema | jumlah_tabel |                                                                                           daftar                                                                                            
+--------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ gudang       |            8 | dim_produk, dim_promosi, dim_tanggal, dim_toko, dim_transaksi_flag, fakta_cakupan_promosi, fakta_penjualan, fakta_persediaan_harian
+ staging      |           10 | staging_kategori, staging_penjualan, staging_persediaan, staging_produk, staging_produk_perubahan, staging_promosi, staging_promosi_produk, staging_retur, staging_retur_item, staging_toko
+(2 rows)
+
+   dimensi   | punya_unknown 
+-------------+---------------
+ dim_produk  |             1
+ dim_promosi |             1
+ dim_tanggal |             1
+ dim_toko    |             1
+(4 rows)
+
+ produk_tidak_diketahui | toko_tidak_diketahui | tanggal_tidak_diketahui | total_baris 
+------------------------+----------------------+-------------------------+-------------
+                      0 |                    0 |                       0 |       97939
+(1 row)
+
+ fakta_bersih | dikarantina | jumlah 
+--------------+-------------+--------
+        97802 |         137 |  97939
+(1 row)
+
+         nama         |                                   definisi                                    
+----------------------+-------------------------------------------------------------------------------
+ ck_diskon_wajar      | CHECK (((diskon >= (0)::numeric) AND (diskon <= (kuantitas * harga_satuan))))
+ ck_harga_positif     | CHECK ((harga_satuan > (0)::numeric))
+ ck_kuantitas_positif | CHECK ((kuantitas > (0)::numeric))
+(3 rows)
+
