@@ -1,0 +1,134 @@
+# =============================================================================
+# Dokumentasi dan pengujian lapis mart, kini dengan tingkat keparahan.
+#
+# error : build berhenti. Untuk kerusakan yang membuat angka salah.
+# warn  : build lanjut, dilaporkan. Untuk keadaan yang perlu diketahui.
+# =============================================================================
+version: 2
+
+models:
+  - name: dim_produk
+    description: >
+      Dimensi produk SCD Type 2. Satu produk dapat memiliki beberapa baris,
+      masing-masing berlaku pada rentang [mulai_berlaku, selesai_berlaku).
+      Memuat baris unknown berkunci -1.
+    columns:
+      - name: produk_key
+        description: Surrogate key. Berbeda untuk setiap versi produk.
+        tests:
+          - unique:
+              config:
+                severity: error
+          - not_null:
+              config:
+                severity: error
+      - name: produk_id
+        description: >
+          Natural key dari sistem sumber. SENGAJA tidak unik -- satu produk
+          punya beberapa versi. Uji unique dipasang pada produk_key.
+        tests:
+          - not_null:
+              config:
+                severity: error
+      - name: kategori
+        description: Kategori yang sudah distandardisasi lintas tiga sumber.
+
+  - name: dim_audit
+    description: >
+      Audit dimension. Menghubungkan setiap baris fakta ke batch pemuatan yang
+      menghasilkannya, sehingga pemuatan ulang dapat dibatasi pada batch yang
+      bermasalah saja.
+    columns:
+      - name: audit_key
+        tests:
+          - unique:
+              config:
+                severity: error
+          - not_null:
+              config:
+                severity: error
+      - name: status_mutu
+        description: Ringkasan kelengkapan batch.
+        tests:
+          # warn: nilai baru yang belum terdaftar perlu diketahui, tetapi
+          # tidak membatalkan pemuatan.
+          - accepted_values:
+              arguments:
+                values: ['lengkap', 'ada selisih', 'gagal', 'karantina',
+                         'tidak diketahui']
+              config:
+                severity: warn
+
+  - name: dim_toko
+    description: >
+      Dimensi toko, satu baris per toko. Memuat baris unknown berkunci -1.
+    columns:
+      - name: toko_key
+        description: Surrogate key toko.
+        tests:
+          - unique:
+              config:
+                severity: error
+          - not_null:
+              config:
+                severity: error
+
+  - name: fct_penjualan
+    description: >
+      Fakta penjualan, satu baris per produk per baris struk. Grain sama
+      dengan gudang.fakta_penjualan yang dibangun manual pada Modul 2.
+      Transaksi yang dikarantina aturan bisnis Modul 10 tidak dimuat.
+    columns:
+      - name: transaksi_id
+        tests:
+          # Kunci transaksi yang hilang berarti baris tidak dapat ditelusuri
+          # kembali ke sumbernya.
+          - not_null:
+              config:
+                severity: error
+      - name: produk_key
+        description: >
+          Kunci dimensi produk yang BERLAKU saat transaksi terjadi, bukan
+          versi terkini. Bernilai -1 bila produk tidak dikenali.
+        tests:
+          - not_null:
+              config:
+                severity: error
+          - relationships:
+              to: ref('dim_produk')
+              field: produk_key
+              config:
+                severity: error
+      - name: toko_key
+        description: Kunci dimensi toko. Bernilai -1 bila toko tidak dikenali.
+        tests:
+          - not_null:
+              config:
+                severity: error
+          - relationships:
+              to: ref('dim_toko')
+              field: toko_key
+              config:
+                severity: error
+      - name: audit_key
+        description: Kunci batch pemuatan yang menghasilkan baris ini.
+        tests:
+          # Tanpa audit_key, pemuatan ulang selektif menjadi mustahil.
+          - not_null:
+              config:
+                severity: error
+          - relationships:
+              to: ref('dim_audit')
+              field: audit_key
+              config:
+                severity: error
+      - name: sistem_asal
+        description: Sistem operasional asal baris ini.
+        tests:
+          # warn: sumber keempat yang belum dikenal perlu diketahui dan
+          # dipetakan, tetapi barisnya sendiri tidak salah.
+          - accepted_values:
+              arguments:
+                values: ['oltp', 'barat', 'timur']
+              config:
+                severity: warn

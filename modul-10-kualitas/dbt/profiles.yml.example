@@ -1,0 +1,23 @@
+# =============================================================================
+# Contoh profiles.yml untuk dbt
+#
+# Salin ke .workbench/dbt/profiles.yml di akar folder mata kuliah. Terminal
+# mata kuliah menyetel DBT_PROFILES_DIR ke folder itu, dan .workbench/ tidak
+# masuk repositori.
+#
+# Kata sandi tidak ditulis di sini. DW_PASSWORD di .env buatan Workbench
+# kosong, dan bila kosong libpq membaca kata sandi dari berkas sandi
+# (PGPASSFILE) yang disetel Terminal mata kuliah.
+# =============================================================================
+nusamart:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5434
+      user: praktikum
+      password: "{{ env_var('DW_PASSWORD', '') }}"
+      dbname: nusamart_dw
+      schema: dbt_mart
+      threads: 4

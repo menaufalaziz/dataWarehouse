@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_penjualan
+    description: >
+      Penjualan dari tiga sumber, sudah diseragamkan nama kolomnya dan
+      disaring dari transaksi berstatus BATAL.
+    columns:
+      - name: transaksi_id
+        tests:
+          - not_null:
+              config:
+                severity: error
+      - name: tanggal_transaksi
+        description: Tanggal transaksi terjadi, bukan tanggal baris dimuat.
+        tests:
+          - not_null:
+              config:
+                severity: error
+
+  - name: stg_produk
+    description: Produk dari tiga sumber, berat sudah dalam gram.
+
+  - name: stg_toko
+    description: Toko dari tiga sumber, satu baris per toko.
+    columns:
+      - name: toko_id
+        description: Kunci alami toko dari sistem sumber.
+        tests:
+          - unique:
+              config:
+                severity: error
+          - not_null:
+              config:
+                severity: error

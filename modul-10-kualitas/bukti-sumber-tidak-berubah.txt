@@ -1,0 +1,13 @@
+         pemeriksaan          |              nilai               
+------------------------------+----------------------------------
+ transaksi.id_min/id_max_lama | 1/34986
+ transaksi.id_batch           | 1749501/2249550
+ transaksi_item.id_batch      | 5000002/10000051
+ transaksi_item.baris_batch   | 4050
+ transaksi.baris_batch        | 4050
+ transaksi.baris_lama         | 34986
+ transaksi.hash_lama          | 047eec1fde7cbd7099c15151e6f288eb
+ transaksi_item.baris_lama    | 100000
+ transaksi_item.hash_lama     | 75d3a27feafe873b13f92fe0ff12a53d
+(9 rows)
+

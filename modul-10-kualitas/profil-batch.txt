@@ -1,0 +1,280 @@
+ batch_id | baris | toko_mengirim | produk_terjual | rata_harga | rata_kuantitas |  total_nilai   | transaksi_terlama | transaksi_terbaru 
+----------+-------+---------------+----------------+------------+----------------+----------------+-------------------+-------------------
+        0 | 99893 |           240 |          76484 |  160946.61 |          2.001 | 31349274870.02 | 2024-01-01        | 2025-12-30
+        1 |  1430 |           212 |           1301 |  162330.34 |          3.127 |   698433772.66 | 2024-06-05        | 2024-06-15
+        3 |  3950 |            39 |           3864 |  392091.90 |          1.000 |  1549604924.41 | 2026-01-15        | 2026-01-15
+(3 rows)
+
+ produk_unknown_persen | toko_unknown_persen | pelanggan_unknown_persen | total_baris 
+-----------------------+---------------------+--------------------------+-------------
+                 0.000 |               0.000 |                   96.797 |      103046
+(1 row)
+
+ toko_id | kode_toko |          nama_toko          |     provinsi     | baris_batch_ini | rata_baris_batch_lalu 
+---------+-----------+-----------------------------+------------------+-----------------+-----------------------
+     166 | TK0166    | NusaMart Bogor 166          | Jawa Barat       |               0 |                   518
+     219 | TK0219    | NusaMart Bogor 219          | Jawa Barat       |               0 |                   477
+       7 | TK0007    | NusaMart Malang 7           | Jawa Timur       |               0 |                   460
+     170 | TK0170    | NusaMart Tangerang 170      | Banten           |               0 |                   460
+     156 | TK0156    | NusaMart Lubuklinggau 156   | Sumatera Selatan |               0 |                   445
+     155 | TK0155    | NusaMart Kediri 155         | Jawa Timur       |               0 |                   442
+     107 | TK0107    | NusaMart Malang 107         | Jawa Timur       |               0 |                   439
+      71 | TK0071    | NusaMart Surabaya 71        | Jawa Timur       |               0 |                   435
+     190 | TK0190    | NusaMart Bandar Lampung 190 | Lampung          |               0 |                   434
+     191 | TK0191    | NusaMart Bandar Lampung 191 | Lampung          |               0 |                   430
+     237 | TK0237    | NusaMart Cilegon 237        | Banten           |               0 |                   428
+      74 | TK0074    | NusaMart Prabumulih 74      | Sumatera Selatan |               0 |                   426
+     153 | TK0153    | NusaMart Serang 153         | Banten           |               0 |                   419
+     176 | TK0176    | NusaMart Jakarta Barat 176  | DKI Jakarta      |               0 |                   412
+      85 | TK0085    | NusaMart Magelang 85        | Jawa Tengah      |               0 |                   411
+      64 | TK0064    | NusaMart Surabaya 64        | Jawa Timur       |               0 |                   410
+     225 | TK0225    | NusaMart Surabaya 225       | Jawa Timur       |               0 |                   407
+     178 | TK0178    | NusaMart Solo 178           | Jawa Tengah      |               0 |                   403
+     148 | TK0148    | NusaMart Jakarta Pusat 148  | DKI Jakarta      |               0 |                   395
+      83 | TK0083    | NusaMart Jakarta Timur 83   | DKI Jakarta      |               0 |                   392
+     234 | TK0234    | NusaMart Prabumulih 234     | Sumatera Selatan |               0 |                   371
+     193 | TK0193    | NusaMart Palembang 193      | Sumatera Selatan |               0 |                   359
+      73 | TK0073    | NusaMart Semarang 73        | Jawa Tengah      |               0 |                   354
+     110 | TK0110    | NusaMart Malang 110         | Jawa Timur       |               0 |                   335
+     163 | TK0163    | NusaMart Cirebon 163        | Jawa Barat       |               0 |                   328
+     197 | TK0197    | NusaMart Jakarta Timur 197  | DKI Jakarta      |               0 |                   262
+     211 | TK0211    | NusaMart Kotabumi 211       | Lampung          |               0 |                   260
+     147 | TK0147    | NusaMart Metro 147          | Lampung          |               0 |                   257
+     169 | TK0169    | NusaMart Jakarta Timur 169  | DKI Jakarta      |               0 |                   256
+     212 | TK0212    | NusaMart Solo 212           | Jawa Tengah      |               0 |                   255
+     201 | TK0201    | NusaMart Kediri 201         | Jawa Timur       |               0 |                   251
+     189 | TK0189    | NusaMart Magelang 189       | Jawa Tengah      |               0 |                   250
+     236 | TK0236    | NusaMart Metro 236          | Lampung          |               0 |                   250
+      44 | TK0044    | NusaMart Prabumulih 44      | Sumatera Selatan |               0 |                   249
+      70 | TK0070    | NusaMart Pringsewu 70       | Lampung          |               0 |                   247
+     143 | TK0143    | NusaMart Bandung 143        | Jawa Barat       |               0 |                   246
+      72 | TK0072    | NusaMart Cilegon 72         | Banten           |               0 |                   245
+     232 | TK0232    | NusaMart Malang 232         | Jawa Timur       |               0 |                   243
+     126 | TK0126    | NusaMart Tangerang 126      | Banten           |               0 |                   243
+     174 | TK0174    | NusaMart Tangerang 174      | Banten           |               0 |                   242
+     154 | TK0154    | NusaMart Malang 154         | Jawa Timur       |               0 |                   241
+     171 | TK0171    | NusaMart Bandung 171        | Jawa Barat       |               0 |                   241
+     165 | TK0165    | NusaMart Tangerang 165      | Banten           |               0 |                   240
+     152 | TK0152    | NusaMart Palembang 152      | Sumatera Selatan |               0 |                   239
+     136 | TK0136    | NusaMart Bogor 136          | Jawa Barat       |               0 |                   239
+      90 | TK0090    | NusaMart Lubuklinggau 90    | Sumatera Selatan |               0 |                   239
+      92 | TK0092    | NusaMart Kotabumi 92        | Lampung          |               0 |                   239
+     207 | TK0207    | NusaMart Jakarta Timur 207  | DKI Jakarta      |               0 |                   239
+      99 | TK0099    | NusaMart Bekasi 99          | Jawa Barat       |               0 |                   236
+      57 | TK0057    | NusaMart Bandar Lampung 57  | Lampung          |               0 |                   236
+      88 | TK0088    | NusaMart Lubuklinggau 88    | Sumatera Selatan |               0 |                   235
+      42 | TK0042    | NusaMart Magelang 42        | Jawa Tengah      |               0 |                   235
+     239 | TK0239    | NusaMart Bandung 239        | Jawa Barat       |               0 |                   235
+     175 | TK0175    | NusaMart Bekasi 175         | Jawa Barat       |               0 |                   234
+     123 | TK0123    | NusaMart Jakarta Barat 123  | DKI Jakarta      |               0 |                   233
+     149 | TK0149    | NusaMart Tangerang 149      | Banten           |               0 |                   233
+     200 | TK0200    | NusaMart Serang 200         | Banten           |               0 |                   233
+     229 | TK0229    | NusaMart Metro 229          | Lampung          |               0 |                   233
+      59 | TK0059    | NusaMart Prabumulih 59      | Sumatera Selatan |               0 |                   232
+     114 | TK0114    | NusaMart Semarang 114       | Jawa Tengah      |               0 |                   232
+     124 | TK0124    | NusaMart Bandung 124        | Jawa Barat       |               0 |                   231
+     226 | TK0226    | NusaMart Pringsewu 226      | Lampung          |               0 |                   230
+     213 | TK0213    | NusaMart Jakarta Timur 213  | DKI Jakarta      |               0 |                   230
+      46 | TK0046    | NusaMart Surabaya 46        | Jawa Timur       |               0 |                   229
+     160 | TK0160    | NusaMart Bogor 160          | Jawa Barat       |               0 |                   228
+     157 | TK0157    | NusaMart Metro 157          | Lampung          |               0 |                   228
+     128 | TK0128    | NusaMart Pringsewu 128      | Lampung          |               0 |                   227
+     150 | TK0150    | NusaMart Jakarta Barat 150  | DKI Jakarta      |               0 |                   227
+     214 | TK0214    | NusaMart Malang 214         | Jawa Timur       |               0 |                   227
+     111 | TK0111    | NusaMart Prabumulih 111     | Sumatera Selatan |               0 |                   226
+      41 | TK0041    | NusaMart Cilegon 41         | Banten           |               0 |                   225
+      56 | TK0056    | NusaMart Magelang 56        | Jawa Tengah      |               0 |                   224
+      69 | TK0069    | NusaMart Surabaya 69        | Jawa Timur       |               0 |                   224
+      94 | TK0094    | NusaMart Surabaya 94        | Jawa Timur       |               0 |                   223
+      95 | TK0095    | NusaMart Jakarta Timur 95   | DKI Jakarta      |               0 |                   223
+     206 | TK0206    | NusaMart Tangerang 206      | Banten           |               0 |                   223
+     138 | TK0138    | NusaMart Jakarta Barat 138  | DKI Jakarta      |               0 |                   222
+     142 | TK0142    | NusaMart Jakarta Timur 142  | DKI Jakarta      |               0 |                   222
+     218 | TK0218    | NusaMart Prabumulih 218     | Sumatera Selatan |               0 |                   221
+      63 | TK0063    | NusaMart Serang 63          | Banten           |               0 |                   221
+     202 | TK0202    | NusaMart Bogor 202          | Jawa Barat       |               0 |                   221
+     106 | TK0106    | NusaMart Cirebon 106        | Jawa Barat       |               0 |                   220
+      49 | TK0049    | NusaMart Kediri 49          | Jawa Timur       |               0 |                   220
+     134 | TK0134    | NusaMart Pringsewu 134      | Lampung          |               0 |                   220
+     112 | TK0112    | NusaMart Cilegon 112        | Banten           |               0 |                   220
+      47 | TK0047    | NusaMart Bekasi 47          | Jawa Barat       |               0 |                   219
+      84 | TK0084    | NusaMart Tangerang 84       | Banten           |               0 |                   219
+      78 | TK0078    | NusaMart Lubuklinggau 78    | Sumatera Selatan |               0 |                   219
+     233 | TK0233    | NusaMart Bandung 233        | Jawa Barat       |               0 |                   218
+     100 | TK0100    | NusaMart Prabumulih 100     | Sumatera Selatan |               0 |                   217
+     118 | TK0118    | NusaMart Serang 118         | Banten           |               0 |                   217
+      82 | TK0082    | NusaMart Tangerang 82       | Banten           |               0 |                   216
+      76 | TK0076    | NusaMart Surabaya 76        | Jawa Timur       |               0 |                   216
+      93 | TK0093    | NusaMart Cirebon 93         | Jawa Barat       |               0 |                   216
+      79 | TK0079    | NusaMart Tangerang 79       | Banten           |               0 |                   215
+     209 | TK0209    | NusaMart Metro 209          | Lampung          |               0 |                   215
+      45 | TK0045    | NusaMart Kotabumi 45        | Lampung          |               0 |                   215
+     103 | TK0103    | NusaMart Bandung 103        | Jawa Barat       |               0 |                   215
+     188 | TK0188    | NusaMart Solo 188           | Jawa Tengah      |               0 |                   214
+     129 | TK0129    | NusaMart Jakarta Barat 129  | DKI Jakarta      |               0 |                   214
+     231 | TK0231    | NusaMart Pringsewu 231      | Lampung          |               0 |                   214
+     183 | TK0183    | NusaMart Lubuklinggau 183   | Sumatera Selatan |               0 |                   213
+     221 | TK0221    | NusaMart Serang 221         | Banten           |               0 |                   213
+     203 | TK0203    | NusaMart Jakarta Timur 203  | DKI Jakarta      |               0 |                   213
+     192 | TK0192    | NusaMart Bekasi 192         | Jawa Barat       |               0 |                   213
+      77 | TK0077    | NusaMart Magelang 77        | Jawa Tengah      |               0 |                   213
+      61 | TK0061    | NusaMart Tangerang 61       | Banten           |               0 |                   212
+     108 | TK0108    | NusaMart Lubuklinggau 108   | Sumatera Selatan |               0 |                   212
+     196 | TK0196    | NusaMart Kotabumi 196       | Lampung          |               0 |                   212
+     173 | TK0173    | NusaMart Kotabumi 173       | Lampung          |               0 |                   211
+     158 | TK0158    | NusaMart Solo 158           | Jawa Tengah      |               0 |                   211
+      58 | TK0058    | NusaMart Jakarta Timur 58   | DKI Jakarta      |               0 |                   211
+     131 | TK0131    | NusaMart Cilegon 131        | Banten           |               0 |                   210
+      97 | TK0097    | NusaMart Cirebon 97         | Jawa Barat       |               0 |                   210
+     145 | TK0145    | NusaMart Bandar Lampung 145 | Lampung          |               0 |                   210
+      55 | TK0055    | NusaMart Magelang 55        | Jawa Tengah      |               0 |                   210
+     187 | TK0187    | NusaMart Tangerang 187      | Banten           |               0 |                   209
+     117 | TK0117    | NusaMart Jakarta Barat 117  | DKI Jakarta      |               0 |                   209
+      43 | TK0043    | NusaMart Serang 43          | Banten           |               0 |                   209
+     162 | TK0162    | NusaMart Malang 162         | Jawa Timur       |               0 |                   208
+      53 | TK0053    | NusaMart Bandung 53         | Jawa Barat       |               0 |                   208
+      89 | TK0089    | NusaMart Jakarta Barat 89   | DKI Jakarta      |               0 |                   208
+     228 | TK0228    | NusaMart Surabaya 228       | Jawa Timur       |               0 |                   207
+      52 | TK0052    | NusaMart Surabaya 52        | Jawa Timur       |               0 |                   206
+     172 | TK0172    | NusaMart Jakarta Pusat 172  | DKI Jakarta      |               0 |                   205
+     104 | TK0104    | NusaMart Jakarta Barat 104  | DKI Jakarta      |               0 |                   205
+     109 | TK0109    | NusaMart Jakarta Barat 109  | DKI Jakarta      |               0 |                   204
+      67 | TK0067    | NusaMart Semarang 67        | Jawa Tengah      |               0 |                   204
+      96 | TK0096    | NusaMart Bekasi 96          | Jawa Barat       |               0 |                   203
+     164 | TK0164    | NusaMart Solo 164           | Jawa Tengah      |               0 |                   203
+     223 | TK0223    | NusaMart Bandar Lampung 223 | Lampung          |               0 |                   203
+      54 | TK0054    | NusaMart Magelang 54        | Jawa Tengah      |               0 |                   202
+     184 | TK0184    | NusaMart Malang 184         | Jawa Timur       |               0 |                   202
+     115 | TK0115    | NusaMart Jakarta Pusat 115  | DKI Jakarta      |               0 |                   202
+     119 | TK0119    | NusaMart Solo 119           | Jawa Tengah      |               0 |                   201
+     146 | TK0146    | NusaMart Semarang 146       | Jawa Tengah      |               0 |                   201
+     137 | TK0137    | NusaMart Palembang 137      | Sumatera Selatan |               0 |                   200
+      48 | TK0048    | NusaMart Bogor 48           | Jawa Barat       |               0 |                   199
+     227 | TK0227    | NusaMart Palembang 227      | Sumatera Selatan |               0 |                   199
+     102 | TK0102    | NusaMart Palembang 102      | Sumatera Selatan |               0 |                   199
+     195 | TK0195    | NusaMart Prabumulih 195     | Sumatera Selatan |               0 |                   198
+     216 | TK0216    | NusaMart Metro 216          | Lampung          |               0 |                   198
+     238 | TK0238    | NusaMart Bogor 238          | Jawa Barat       |               0 |                   198
+     230 | TK0230    | NusaMart Bogor 230          | Jawa Barat       |               0 |                   198
+     186 | TK0186    | NusaMart Tangerang 186      | Banten           |               0 |                   197
+     235 | TK0235    | NusaMart Jakarta Timur 235  | DKI Jakarta      |               0 |                   197
+     198 | TK0198    | NusaMart Malang 198         | Jawa Timur       |               0 |                   197
+     101 | TK0101    | NusaMart Palembang 101      | Sumatera Selatan |               0 |                   197
+      68 | TK0068    | NusaMart Jakarta Pusat 68   | DKI Jakarta      |               0 |                   197
+     151 | TK0151    | NusaMart Semarang 151       | Jawa Tengah      |               0 |                   197
+     205 | TK0205    | NusaMart Jakarta Timur 205  | DKI Jakarta      |               0 |                   197
+     224 | TK0224    | NusaMart Jakarta Pusat 224  | DKI Jakarta      |               0 |                   196
+     122 | TK0122    | NusaMart Surabaya 122       | Jawa Timur       |               0 |                   196
+     140 | TK0140    | NusaMart Prabumulih 140     | Sumatera Selatan |               0 |                   196
+     135 | TK0135    | NusaMart Magelang 135       | Jawa Tengah      |               0 |                   196
+     121 | TK0121    | NusaMart Kediri 121         | Jawa Timur       |               0 |                   195
+     194 | TK0194    | NusaMart Jakarta Barat 194  | DKI Jakarta      |               0 |                   195
+     181 | TK0181    | NusaMart Jakarta Timur 181  | DKI Jakarta      |               0 |                   194
+     133 | TK0133    | NusaMart Lubuklinggau 133   | Sumatera Selatan |               0 |                   194
+     204 | TK0204    | NusaMart Magelang 204       | Jawa Tengah      |               0 |                   194
+     177 | TK0177    | NusaMart Malang 177         | Jawa Timur       |               0 |                   194
+     120 | TK0120    | NusaMart Kediri 120         | Jawa Timur       |               0 |                   194
+     125 | TK0125    | NusaMart Bekasi 125         | Jawa Barat       |               0 |                   193
+      86 | TK0086    | NusaMart Pringsewu 86       | Lampung          |               0 |                   193
+     132 | TK0132    | NusaMart Palembang 132      | Sumatera Selatan |               0 |                   192
+     199 | TK0199    | NusaMart Prabumulih 199     | Sumatera Selatan |               0 |                   192
+      62 | TK0062    | NusaMart Metro 62           | Lampung          |               0 |                   192
+     240 | TK0240    | NusaMart Magelang 240       | Jawa Tengah      |               0 |                   191
+      51 | TK0051    | NusaMart Kotabumi 51        | Lampung          |               0 |                   191
+      87 | TK0087    | NusaMart Jakarta Barat 87   | DKI Jakarta      |               0 |                   191
+     210 | TK0210    | NusaMart Jakarta Timur 210  | DKI Jakarta      |               0 |                   190
+     179 | TK0179    | NusaMart Jakarta Timur 179  | DKI Jakarta      |               0 |                   190
+     127 | TK0127    | NusaMart Magelang 127       | Jawa Tengah      |               0 |                   190
+      81 | TK0081    | NusaMart Metro 81           | Lampung          |               0 |                   190
+     105 | TK0105    | NusaMart Cilegon 105        | Banten           |               0 |                   189
+     220 | TK0220    | NusaMart Prabumulih 220     | Sumatera Selatan |               0 |                   188
+     113 | TK0113    | NusaMart Jakarta Pusat 113  | DKI Jakarta      |               0 |                   187
+     217 | TK0217    | NusaMart Magelang 217       | Jawa Tengah      |               0 |                   185
+     185 | TK0185    | NusaMart Bekasi 185         | Jawa Barat       |               0 |                   185
+     215 | TK0215    | NusaMart Palembang 215      | Sumatera Selatan |               0 |                   184
+     182 | TK0182    | NusaMart Cirebon 182        | Jawa Barat       |               0 |                   183
+     141 | TK0141    | NusaMart Magelang 141       | Jawa Tengah      |               0 |                   182
+     161 | TK0161    | NusaMart Kediri 161         | Jawa Timur       |               0 |                   182
+      80 | TK0080    | NusaMart Kotabumi 80        | Lampung          |               0 |                   182
+      50 | TK0050    | NusaMart Palembang 50       | Sumatera Selatan |               0 |                   181
+      60 | TK0060    | NusaMart Solo 60            | Jawa Tengah      |               0 |                   181
+     222 | TK0222    | NusaMart Malang 222         | Jawa Timur       |               0 |                   179
+     139 | TK0139    | NusaMart Tangerang 139      | Banten           |               0 |                   178
+      98 | TK0098    | NusaMart Bogor 98           | Jawa Barat       |               0 |                   178
+     144 | TK0144    | NusaMart Serang 144         | Banten           |               0 |                   175
+     116 | TK0116    | NusaMart Jakarta Pusat 116  | DKI Jakarta      |               0 |                   175
+      66 | TK0066    | NusaMart Jakarta Barat 66   | DKI Jakarta      |               0 |                   172
+     167 | TK0167    | NusaMart Cilegon 167        | Banten           |               0 |                   172
+     130 | TK0130    | NusaMart Serang 130         | Banten           |               0 |                   172
+      75 | TK0075    | NusaMart Palembang 75       | Sumatera Selatan |               0 |                   171
+     180 | TK0180    | NusaMart Cirebon 180        | Jawa Barat       |               0 |                   171
+     159 | TK0159    | NusaMart Jakarta Timur 159  | DKI Jakarta      |               0 |                   171
+      91 | TK0091    | NusaMart Bandar Lampung 91  | Lampung          |               0 |                   166
+     208 | TK0208    | NusaMart Malang 208         | Jawa Timur       |               0 |                   164
+     168 | TK0168    | NusaMart Kotabumi 168       | Lampung          |               0 |                   153
+      65 | TK0065    | NusaMart Pringsewu 65       | Lampung          |               0 |                   150
+(201 rows)
+
+ toko_key | nomor_struk | jumlah_kemunculan | transaksi_berbeda 
+----------+-------------+-------------------+-------------------
+        5 | ST00000124  |                12 |                 1
+        6 | ST00000133  |                12 |                 1
+        5 | ST00000091  |                12 |                 1
+        5 | ST00000108  |                12 |                 1
+        6 | ST00000001  |                12 |                 1
+        6 | ST00000126  |                12 |                 1
+        4 | ST00000018  |                12 |                 1
+        5 | ST00000058  |                12 |                 1
+        2 | ST00000130  |                12 |                 1
+        1 | ST00000098  |                12 |                 1
+        5 | ST00000137  |                12 |                 1
+        5 | ST00000144  |                12 |                 1
+        1 | ST00000060  |                12 |                 1
+        6 | ST00000108  |                12 |                 1
+        3 | ST00000090  |                12 |                 1
+        3 | ST00000118  |                12 |                 1
+        5 | ST00000012  |                12 |                 1
+        2 | ST00000081  |                12 |                 1
+        1 | ST00000100  |                12 |                 1
+        6 | ST00000145  |                12 |                 1
+(20 rows)
+
+ kuantitas_tidak_positif | harga_tidak_positif | diskon_negatif | diskon_melebihi_nilai 
+-------------------------+---------------------+----------------+-----------------------
+                       0 |                   0 |              0 |                     0
+(1 row)
+
+ produk_key | nama_produk | harga_satuan | rata_harga_produk | jarak_simpangan 
+------------+-------------+--------------+-------------------+-----------------
+(0 rows)
+
+ baris_tidak_konsisten | persen | total_selisih 
+-----------------------+--------+---------------
+                   101 |  0.098 |    5090454.62
+(1 row)
+
+ fakta_tanpa_produk 
+--------------------
+                  0
+(1 row)
+
+ fakta_salah_versi 
+-------------------
+                 0
+(1 row)
+
+ tanggal_transaksi | hari_sebelum_batch_terakhir | transaksi_belum_di_staging 
+-------------------+-----------------------------+----------------------------
+ 2025-12-26        |                          20 |                          9
+ 2025-12-27        |                          19 |                          9
+ 2025-12-28        |                          18 |                          8
+ 2025-12-29        |                          17 |                          9
+ 2025-12-30        |                          16 |                         10
+ 2025-12-31        |                          15 |                          9
+ 2026-01-01        |                          14 |                          9
+ 2026-01-02        |                          13 |                         10
+ 2026-01-03        |                          12 |                          9
+ 2026-01-04        |                          11 |                          9
+ 2026-01-05        |                          10 |                          9
+(11 rows)
+
