@@ -1,0 +1,10 @@
+ current_database | current_user | inet_server_port |                                 version                                  
+------------------+--------------+------------------+--------------------------------------------------------------------------
+ nusamart_oltp    | praktikum    |             5433 | PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+(1 row)
+
+ current_database | current_user | inet_server_port |                                 version                                  
+------------------+--------------+------------------+--------------------------------------------------------------------------
+ nusamart_dw      | praktikum    |             5434 | PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+(1 row)
+

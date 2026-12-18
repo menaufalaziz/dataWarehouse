@@ -1,3 +1,4 @@
+# @berkas modul-08-dbt/models/mart/schema.yml
 # =============================================================================
 # Dokumentasi dan pengujian lapis mart.
 #
@@ -44,18 +45,49 @@ models:
           - accepted_values:
               values: ['lengkap', 'ada selisih', 'gagal', 'tidak diketahui']
 
-  # TODO (dikerjakan mahasiswa): tambahkan blok untuk dim_toko dan
-  # fct_penjualan.
-  #
-  # Untuk fct_penjualan, pasang sekurang-kurangnya:
-  #   - not_null pada transaksi_id dan seluruh kunci dimensi
-  #   - relationships dari produk_key ke ref('dim_produk')
-  #
-  # Contoh bentuk uji relationships:
-  #
-  #   - name: produk_key
-  #     tests:
-  #       - not_null
-  #       - relationships:
-  #           to: ref('dim_produk')
-  #           field: produk_key
+  - name: dim_toko
+    description: >
+      Dimensi toko, satu baris per toko. Memuat baris unknown berkunci -1.
+    columns:
+      - name: toko_key
+        description: Surrogate key toko.
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_penjualan
+    description: >
+      Fakta penjualan, satu baris per produk per baris struk. Grain sama
+      dengan gudang.fakta_penjualan yang dibangun manual pada Modul 2.
+    columns:
+      - name: transaksi_id
+        tests:
+          - not_null
+      - name: produk_key
+        description: >
+          Kunci dimensi produk yang BERLAKU saat transaksi terjadi, bukan
+          versi terkini. Bernilai -1 bila produk tidak dikenali.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_produk')
+              field: produk_key
+      - name: toko_key
+        description: Kunci dimensi toko. Bernilai -1 bila toko tidak dikenali.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_toko')
+              field: toko_key
+      - name: audit_key
+        description: Kunci batch pemuatan yang menghasilkan baris ini.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_audit')
+              field: audit_key
+      - name: sistem_asal
+        description: Sistem operasional asal baris ini.
+        tests:
+          - accepted_values:
+              values: ['oltp', 'barat', 'timur']

@@ -1,0 +1,42 @@
+15:31:41  Running with dbt=1.11.15
+15:31:42  Registered adapter: postgres=1.11.0
+15:31:44  Found 7 models, 8 data tests, 4 sources, 479 macros
+15:31:44  
+15:31:44  Concurrency: 4 threads (target='dev')
+15:31:44  
+15:31:44  3 of 15 START sql view model dbt_staging.stg_produk ............................ [RUN]
+15:31:44  4 of 15 START sql view model dbt_staging.stg_toko .............................. [RUN]
+15:31:44  1 of 15 START sql table model dbt_mart.dim_audit ............................... [RUN]
+15:31:44  2 of 15 START sql view model dbt_staging.stg_penjualan ......................... [RUN]
+15:31:44  4 of 15 OK created sql view model dbt_staging.stg_toko ......................... [CREATE VIEW in 0.39s]
+15:31:44  1 of 15 OK created sql table model dbt_mart.dim_audit .......................... [SELECT 10 in 0.41s]
+15:31:44  5 of 15 START sql table model dbt_mart.dim_toko ................................ [RUN]
+15:31:44  3 of 15 OK created sql view model dbt_staging.stg_produk ....................... [CREATE VIEW in 0.42s]
+15:31:45  2 of 15 OK created sql view model dbt_staging.stg_penjualan .................... [CREATE VIEW in 0.42s]
+15:31:45  6 of 15 START test accepted_values_dim_audit_status_mutu__lengkap__ada_selisih__gagal__tidak_diketahui  [RUN]
+15:31:45  7 of 15 START test not_null_dim_audit_audit_key ................................ [RUN]
+15:31:45  8 of 15 START test unique_dim_audit_audit_key .................................. [RUN]
+15:31:45  6 of 15 PASS accepted_values_dim_audit_status_mutu__lengkap__ada_selisih__gagal__tidak_diketahui  [PASS in 0.22s]
+15:31:45  9 of 15 START sql table model dbt_mart.dim_produk .............................. [RUN]
+15:31:45  8 of 15 PASS unique_dim_audit_audit_key ........................................ [PASS in 0.23s]
+15:31:45  10 of 15 START test not_null_stg_penjualan_tanggal_transaksi ................... [RUN]
+15:31:45  7 of 15 PASS not_null_dim_audit_audit_key ...................................... [PASS in 0.34s]
+15:31:45  11 of 15 START test not_null_stg_penjualan_transaksi_id ........................ [RUN]
+15:31:45  5 of 15 OK created sql table model dbt_mart.dim_toko ........................... [SELECT 241 in 0.39s]
+15:31:45  10 of 15 PASS not_null_stg_penjualan_tanggal_transaksi ......................... [PASS in 0.16s]
+15:31:45  11 of 15 PASS not_null_stg_penjualan_transaksi_id .............................. [PASS in 0.11s]
+15:31:46  9 of 15 OK created sql table model dbt_mart.dim_produk ......................... [SELECT 187003 in 1.28s]
+15:31:46  13 of 15 START test not_null_dim_produk_produk_key ............................. [RUN]
+15:31:46  14 of 15 START test unique_dim_produk_produk_key ............................... [RUN]
+15:31:46  12 of 15 START test not_null_dim_produk_produk_id .............................. [RUN]
+15:31:46  13 of 15 PASS not_null_dim_produk_produk_key ................................... [PASS in 0.22s]
+15:31:46  12 of 15 PASS not_null_dim_produk_produk_id .................................... [PASS in 0.22s]
+15:31:46  14 of 15 PASS unique_dim_produk_produk_key ..................................... [PASS in 0.39s]
+15:31:46  15 of 15 START sql table model dbt_mart.fct_penjualan .......................... [RUN]
+15:31:48  15 of 15 OK created sql table model dbt_mart.fct_penjualan ..................... [SELECT 99096 in 1.33s]
+15:31:48  
+15:31:48  Finished running 4 table models, 8 data tests, 3 view models in 0 hours 0 minutes and 4.33 seconds (4.33s).
+15:31:48  
+15:31:48  Completed successfully
+15:31:48  
+15:31:48  Done. PASS=15 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=15

@@ -11,7 +11,7 @@
 --   toko_gabungan    toko; kedua sumber tambahan memakai toko_id sistem oltp.
 --   audit_muat       catatan jalannya pipeline Modul 7.
 -- =============================================================================
-\set ON_ERROR_STOP on
+
 
 CREATE OR REPLACE VIEW staging.produk_gabungan AS
 SELECT p.produk_id, p.sku, p.nama_produk, p.merek,

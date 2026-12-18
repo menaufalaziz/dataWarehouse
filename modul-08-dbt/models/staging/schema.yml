@@ -1,3 +1,4 @@
+# @berkas modul-08-dbt/models/staging/schema.yml
 version: 2
 
 models:
@@ -17,4 +18,12 @@ models:
   - name: stg_produk
     description: Produk dari tiga sumber, berat sudah dalam gram.
 
-  # TODO (dikerjakan mahasiswa): tambahkan blok untuk stg_toko.
+  - name: stg_toko
+    description: >
+      Toko dari tiga sumber. Kedua sumber tambahan memakai toko_id sistem
+      oltp, sehingga satu toko cukup diwakili satu baris.
+    columns:
+      - name: toko_id
+        tests:
+          - unique
+          - not_null

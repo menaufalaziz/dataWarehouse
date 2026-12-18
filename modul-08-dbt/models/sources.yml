@@ -1,10 +1,3 @@
-# =============================================================================
-# Definisi source: tabel yang TIDAK dibangun dbt.
-#
-# Isi schema staging dihasilkan pipeline ETL Modul 7. Menyebutnya sebagai
-# source, bukan menulis nama tabelnya langsung, adalah satu-satunya cara agar
-# ia muncul sebagai simpul hulu pada graf lineage.
-# =============================================================================
 version: 2
 
 sources:
@@ -41,3 +34,13 @@ sources:
         description: >
           Catatan setiap jalannya pipeline: berapa baris dibaca, dimuat, dan
           ditolak per sumber. Menjadi bahan dim_audit.
+
+  - name: gudang
+    description: Tabel gudang bikinan tangan yang dibaca proyek dbt.
+    database: nusamart_dw
+    schema: gudang
+    tables:
+      - name: karantina_penjualan
+        description: >
+          Transaksi yang melanggar aturan bisnis Modul 10. Satu baris per
+          transaksi per aturan; baris_asli memuat seluruh baris struknya.

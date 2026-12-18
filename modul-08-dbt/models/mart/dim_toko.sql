@@ -1,6 +1,27 @@
--- =============================================================================
--- TODO (dikerjakan mahasiswa)
---
--- Bangun dimensi toko dari ref('stg_toko'). Jangan lupa baris unknown
--- berkunci -1, mengikuti pola dim_produk.sql.
--- =============================================================================
+{{ config(materialized='table') }}
+
+WITH toko AS (
+    SELECT * FROM {{ ref('stg_toko') }}
+),
+
+bernomor AS (
+    SELECT ROW_NUMBER() OVER (ORDER BY toko_id) AS toko_key,
+           toko_id, kode_toko, nama_toko, kota, provinsi, tipe_toko,
+           sistem_asal
+    FROM   toko
+),
+
+unknown AS (
+    SELECT -1                     AS toko_key,
+           -1                     AS toko_id,
+           'TIDAK-DIKETAHUI'      AS kode_toko,
+           'Tidak Diketahui'      AS nama_toko,
+           'Tidak Diketahui'      AS kota,
+           'Tidak Diketahui'      AS provinsi,
+           'Tidak Diketahui'      AS tipe_toko,
+           'sistem'               AS sistem_asal
+)
+
+SELECT * FROM bernomor
+UNION ALL
+SELECT * FROM unknown
